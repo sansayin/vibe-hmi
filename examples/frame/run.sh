@@ -2,7 +2,9 @@
 # Open the digital frame, or render the first two slides to PNG.
 #
 #   examples/frame/run.sh           window, offline
+#   examples/frame/run.sh gpu       window with Skia OpenGL ES (--gpu)
 #   examples/frame/run.sh render    PNGs in examples/frame/out/
+#   examples/frame/run.sh render gpu  PNGs using EGL headless OpenGL ES (--gpu)
 #
 # HHC_UI_PLAYER overrides the binary. Default is <repo>/build/hhc_ui_player.
 # Fonts come from <repo>/fonts.
@@ -15,9 +17,10 @@ FONT_DIR="$ROOT/fonts"
 
 usage() {
     cat <<EOF
-Usage: examples/frame/run.sh [render]
+Usage: examples/frame/run.sh [gpu|--gpu] [render]
 
   (no arguments)    Open the frame. A new print appears every four seconds.
+  gpu, --gpu        Enable Skia Ganesh OpenGL ES backend (works with window or render).
   render            Write open.png and next.png to examples/frame/out/.
 
 open.png is the first print. next.png waits 4.5 s so the slideshow
@@ -41,27 +44,36 @@ render_one() {
     "$PLAYER" --font-dir "$FONT_DIR" "$@" --png "$png" "$screen"
 }
 
-if [ $# -eq 0 ]; then
-    need_player
-    exec "$PLAYER" --font-dir "$FONT_DIR" --offline "$HERE/frame.hmi"
+GPU_FLAG=""
+MODE="run"
+for arg in "$@"; do
+    case $arg in
+        -h|--help|help)
+            usage
+            exit 0
+            ;;
+        gpu|--gpu|--gles)
+            GPU_FLAG="--gpu"
+            ;;
+        render)
+            MODE="render"
+            ;;
+        *)
+            usage >&2
+            exit 2
+            ;;
+    esac
+done
+
+need_player
+if [ "$MODE" = "run" ]; then
+    exec "$PLAYER" --font-dir "$FONT_DIR" $GPU_FLAG --offline "$HERE/frame.hmi"
 fi
 
-case $1 in
-    -h|--help|help)
-        usage
-        ;;
-    render)
-        need_player
-        out="$HERE/out"
-        mkdir -p "$out"
-        render_one "$HERE/frame.hmi" "$out/open.png" \
-            --offline --headless --wait-ms 250
-        render_one "$HERE/frame.hmi" "$out/next.png" \
-            --offline --headless --wait-ms 4500
-        printf 'frame PNGs are in %s\n' "$out"
-        ;;
-    *)
-        usage >&2
-        exit 2
-        ;;
-esac
+out="$HERE/out"
+mkdir -p "$out"
+render_one "$HERE/frame.hmi" "$out/open.png" \
+    $GPU_FLAG --offline --headless --wait-ms 250
+render_one "$HERE/frame.hmi" "$out/next.png" \
+    $GPU_FLAG --offline --headless --wait-ms 4500
+printf 'frame PNGs are in %s\n' "$out"

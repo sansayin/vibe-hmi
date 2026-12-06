@@ -2,7 +2,9 @@
 # Open the CDU HMI, or render both screens to PNG.
 #
 #   examples/cdu_hmi/run.sh           window on Modbus 127.0.0.1:5020
+#   examples/cdu_hmi/run.sh gpu       window with Skia OpenGL ES (--gpu)
 #   examples/cdu_hmi/run.sh render    PNGs in examples/cdu_hmi/out/
+#   examples/cdu_hmi/run.sh render gpu  PNGs using EGL headless OpenGL ES (--gpu)
 #
 # HHC_UI_PLAYER overrides the binary. Default is <repo>/build/hhc_ui_player.
 # Fonts come from <repo>/fonts.
@@ -15,9 +17,10 @@ FONT_DIR="$ROOT/fonts"
 
 usage() {
     cat <<EOF
-Usage: examples/cdu_hmi/run.sh [render]
+Usage: examples/cdu_hmi/run.sh [gpu|--gpu] [render]
 
   (no arguments)    Open the CDU overview. It polls Modbus at 127.0.0.1:5020.
+  gpu, --gpu        Enable Skia Ganesh OpenGL ES backend (works with window or render).
   render            Write overview.png and pumps.png to examples/cdu_hmi/out/.
 
 Both the window and the PNG capture poll the PLC at 127.0.0.1:5020.
@@ -41,27 +44,36 @@ render_one() {
     "$PLAYER" --font-dir "$FONT_DIR" "$@" --png "$png" "$screen"
 }
 
-if [ $# -eq 0 ]; then
-    need_player
-    exec "$PLAYER" --font-dir "$FONT_DIR" "$HERE/overview.hmi"
+GPU_FLAG=""
+MODE="run"
+for arg in "$@"; do
+    case $arg in
+        -h|--help|help)
+            usage
+            exit 0
+            ;;
+        gpu|--gpu|--gles)
+            GPU_FLAG="--gpu"
+            ;;
+        render)
+            MODE="render"
+            ;;
+        *)
+            usage >&2
+            exit 2
+            ;;
+    esac
+done
+
+need_player
+if [ "$MODE" = "run" ]; then
+    exec "$PLAYER" --font-dir "$FONT_DIR" $GPU_FLAG "$HERE/overview.hmi"
 fi
 
-case $1 in
-    -h|--help|help)
-        usage
-        ;;
-    render)
-        need_player
-        out="$HERE/out"
-        mkdir -p "$out"
-        for name in overview pumps; do
-            render_one "$HERE/$name.hmi" "$out/$name.png" \
-                --headless --wait-ms 800
-        done
-        printf 'CDU PNGs are in %s\n' "$out"
-        ;;
-    *)
-        usage >&2
-        exit 2
-        ;;
-esac
+out="$HERE/out"
+mkdir -p "$out"
+for name in overview pumps; do
+    render_one "$HERE/$name.hmi" "$out/$name.png" \
+        $GPU_FLAG --headless --wait-ms 800
+done
+printf 'CDU PNGs are in %s\n' "$out"

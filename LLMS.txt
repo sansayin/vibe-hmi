@@ -9,10 +9,12 @@
 - [MANIFEST.json](MANIFEST.json): Machine-readable inventory of binary, examples, widgets, and connectors.
 
 ## Runtime Binary
-- `bin/hhc_ui_player`: Standalone Linux executable (SDL2 interactive window + headless PNG renderer + `--check` linter).
+- `bin/hhc_ui_player`: Standalone Linux executable (Skia CPU + OpenGL ES 2.0/3.x Ganesh GPU backend, SDL2 window + EGL/CPU headless PNG renderer + `--check` linter).
+- Pass `--gpu` (or `--gles`) for OpenGL ES hardware acceleration + 60fps `AnimManager` (`--no-anim`, `--anim-speed <F>`).
 - Always pass `--font-dir ./fonts` when invoking directly outside an example `run.sh`.
 
 ## Examples (Best Starting Templates)
+- `examples/ev_dash/`: Dual-dial `1280x480` EV sport instrument cluster (`<gauge needle="true">` RPM/speed dials, TagEngine-driven `S`/`B` accel/brake simulation, mini nav map).
 - `examples/portal/`: Modern multi-page web portal (Dashboard, Devices, Settings) with shared `<fragment>` navbar, dark/light themes, live `<trend>`, `<gauge>`, `<alarms>`, and QuickJS telemetry.
 - `examples/gallery/`: Showcase of every HHC widget (`<tank>`, `<thermo>` with warn/alarm zones, `<gauge>`, `<segments>`, `<trend>`, `<entry>`, `<select>`, `<radio>`, `<toggle>`, `<alarms>`).
 - `examples/watch/`: Analog watch face (`<clock>`) with inset digital time and dark/light themes.

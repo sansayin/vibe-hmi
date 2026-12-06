@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tags>
+  <!-- Dual-Dial Sport EV Instrument Cluster (TagEngine single source of truth) -->
+  <tag name="EV/SpeedKmh"     addr="HR:1"  type="f32" unit="km/h"      min="0" max="280" />
+  <tag name="EV/PowerKw"      addr="HR:2"  type="f32" unit="kW"        min="0" max="320" />
+  <tag name="EV/RegenKw"      addr="HR:3"  type="f32" unit="kW"        min="0" max="120" />
+  <tag name="EV/MotorKrpm"    addr="HR:4"  type="f32" unit="x1000 RPM" min="0" max="8"   warn-hi="6" alarm-hi="7" />
+  <tag name="EV/SocPct"       addr="HR:5"  type="f32" unit="%"         min="0" max="100" warn-lo="25" alarm-lo="15" />
+  <tag name="EV/RangeKm"      addr="HR:6"  type="f32" unit="km"        min="0" max="1200" />
+  <tag name="EV/MotorTemp"    addr="HR:10" type="f32" unit="C"         min="20" max="120" warn-hi="90" alarm-hi="105" />
+  <tag name="EV/CabinTemp"    addr="HR:11" type="f32" unit="C"         min="14" max="32" />
+  <tag name="EV/OdoKm"        addr="HR:13" type="f32" unit="km"        min="0" max="999999" />
+  <tag name="EV/TripAKm"      addr="HR:14" type="f32" unit="km"        min="0" max="99999" />
+  <tag name="EV/TripBKm"      addr="HR:15" type="f32" unit="km"        min="0" max="99999" />
+  <tag name="EV/DriveMode"    addr="HR:18" type="u16" min="0" max="3" />
+  <tag name="EV/Gear"         addr="HR:19" type="u16" min="0" max="3" />
+
+  <!-- Telltales & Pedal Inputs -->
+  <tag name="EV/Ready"        addr="C:0"   type="bool" />
+  <tag name="EV/TurnLeft"     addr="C:2"   type="bool" />
+  <tag name="EV/TurnRight"    addr="C:3"   type="bool" />
+  <tag name="EV/HighBeam"     addr="C:4"   type="bool" />
+  <tag name="EV/AccelActive"  addr="C:6"   type="bool" />
+  <tag name="EV/BrakeActive"  addr="C:7"   type="bool" />
+  <tag name="EV/HighTempWarn" addr="C:8"   type="bool" />
+</tags>

@@ -2,7 +2,9 @@
 # Round watch. Markup, theme, and script only.
 #
 #   examples/watch/run.sh           window, offline, 480x480
+#   examples/watch/run.sh gpu       window with Skia OpenGL ES (--gpu)
 #   examples/watch/run.sh render    PNGs in examples/watch/out/
+#   examples/watch/run.sh render gpu  PNGs using EGL headless OpenGL ES (--gpu)
 #
 # HHC_UI_PLAYER overrides the binary. Default is <repo>/build/hhc_ui_player.
 # Fonts come from <repo>/fonts.
@@ -15,9 +17,10 @@ FONT_DIR="$ROOT/fonts"
 
 usage() {
     cat <<EOF
-Usage: examples/watch/run.sh [render]
+Usage: examples/watch/run.sh [gpu|--gpu] [render]
 
   (no arguments)    Open the clock face. Swipe sideways for Move, Outside, and Heart.
+  gpu, --gpu        Enable Skia Ganesh OpenGL ES backend (works with window or render).
   render            Write clock, move, outdoors, and heart PNGs to examples/watch/out/.
 
 The surface is 480x480. Faces are ordinary screens. watch.js only updates
@@ -41,27 +44,36 @@ render_one() {
     "$PLAYER" --font-dir "$FONT_DIR" "$@" --png "$png" "$screen"
 }
 
-if [ $# -eq 0 ]; then
-    need_player
-    exec "$PLAYER" --font-dir "$FONT_DIR" --offline --width 480 --height 480 "$HERE/clock.hmi"
+GPU_FLAG=""
+MODE="run"
+for arg in "$@"; do
+    case $arg in
+        -h|--help|help)
+            usage
+            exit 0
+            ;;
+        gpu|--gpu|--gles)
+            GPU_FLAG="--gpu"
+            ;;
+        render)
+            MODE="render"
+            ;;
+        *)
+            usage >&2
+            exit 2
+            ;;
+    esac
+done
+
+need_player
+if [ "$MODE" = "run" ]; then
+    exec "$PLAYER" --font-dir "$FONT_DIR" $GPU_FLAG --offline --width 480 --height 480 "$HERE/clock.hmi"
 fi
 
-case $1 in
-    -h|--help|help)
-        usage
-        ;;
-    render)
-        need_player
-        out="$HERE/out"
-        mkdir -p "$out"
-        for name in clock analog move outdoors heart; do
-            render_one "$HERE/$name.hmi" "$out/$name.png" \
-                --offline --headless --width 480 --height 480 --wait-ms 900
-        done
-        printf 'watch PNGs are in %s\n' "$out"
-        ;;
-    *)
-        usage >&2
-        exit 2
-        ;;
-esac
+out="$HERE/out"
+mkdir -p "$out"
+for name in clock analog move outdoors heart; do
+    render_one "$HERE/$name.hmi" "$out/$name.png" \
+        $GPU_FLAG --offline --headless --width 480 --height 480 --wait-ms 900
+done
+printf 'watch PNGs are in %s\n' "$out"

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="ev-sport-cluster" width="1280" height="480" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <tags src="tags.hmi" />
+  <script src="ev_logic.js" />
+
+  <view class="cluster-row">
+    <!-- Left Giant Circular Dial: x1000 RPM with Redline 6-8 -->
+    <view class="dial-pod">
+      <gauge class="sport-dial" tag="EV/MotorKrpm"
+             min="0" max="8" major-step="1"
+             start-angle="140" sweep-angle="260"
+             warn-hi="6" alarm-hi="7"
+             needle="true" unit="x1000 RPM" />
+    </view>
+
+    <!-- Center Information Console -->
+    <view class="center-console">
+      <!-- Top Turn Signals & 5-Icon Strip -->
+      <view class="top-strip">
+        <view class="turn-box">
+          <led tag="EV/TurnLeft" />
+          <text class="turn-tri">&lt;</text>
+        </view>
+        <view class="top-icons">
+          <text class="top-ico">&#xf015;</text>
+          <text class="top-ico">&#xf0ac;</text>
+          <text class="top-ico">&#xf10b;</text>
+          <text class="top-ico">&#xf00a;</text>
+          <text class="top-ico">&#xf013;</text>
+        </view>
+        <view class="turn-box">
+          <text class="turn-tri">&gt;</text>
+          <led tag="EV/TurnRight" />
+        </view>
+      </view>
+
+      <!-- Main Split: Telemetry Left + Mini Navigation Right -->
+      <view class="center-split">
+        <view class="info-col">
+          <!-- Drive Mode Strip -->
+          <view class="mode-strip">
+            <text id="m-eco" class="mode-tab">ECO</text>
+            <text id="m-normal" class="mode-tab">NORMAL</text>
+            <text id="m-sport" class="mode-tab-active">SPORT</text>
+            <text id="m-boost" class="mode-tab">BOOST</text>
+          </view>
+
+          <!-- C-H Temp Bar & 0-100% Battery Bar -->
+          <view class="bar-panel">
+            <view class="gauge-bar-row">
+              <text class="bar-end">C</text>
+              <bar class="temp-bar" tag="EV/MotorTemp" min="20" max="120" warn-hi="90" alarm-hi="105" />
+              <text class="bar-end">H</text>
+            </view>
+            <view class="gauge-bar-row">
+              <bar class="batt-bar" tag="EV/SocPct" min="0" max="100" warn-lo="25" alarm-lo="15" />
+              <value class="batt-pct" tag="EV/SocPct" format="%.0f" unit="%" />
+            </view>
+            <text id="batt-info-lbl" class="batt-sub">BATTERY INFO : GOOD</text>
+          </view>
+
+          <!-- Giant Gear D + System Telemetry -->
+          <view class="gear-panel">
+            <view class="gear-col">
+              <text id="gear-lbl" class="gear-d">D</text>
+              <text class="gear-sub">TRANSMISSION</text>
+            </view>
+            <view class="sys-rows">
+              <view class="sys-line">
+                <text class="sys-k">TORQUE VECTORING</text>
+                <text class="sys-v-cyan">ON</text>
+              </view>
+              <view class="sys-line">
+                <text class="sys-k">DRIVE MODE</text>
+                <text id="mode-lbl" class="sys-v-cyan">SPORT</text>
+              </view>
+              <view class="sys-line">
+                <text class="sys-k">TRACTION CONTROL</text>
+                <text id="pedal-lbl" class="sys-v-cyan">ON</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- Bottom Telltales + Climate + Odometer -->
+          <view class="bottom-panel">
+            <view class="tt-mini-col">
+              <view class="tt-mini-row">
+                <led tag="EV/Ready" />
+                <led tag="EV/HighBeam" />
+              </view>
+              <view class="tt-mini-row">
+                <led tag="EV/HighTempWarn" class="warn" />
+                <led tag="EV/BrakeActive" class="alarm" />
+              </view>
+            </view>
+
+            <view class="climate-col">
+              <value class="climate-val" tag="EV/CabinTemp" format="%.0f" unit="C" />
+            </view>
+
+            <view class="odo-col">
+              <text class="odo-lbl">TOTAL</text>
+              <value class="odo-val" tag="EV/OdoKm" format="%.1f" unit="km" />
+              <value class="odo-val" tag="EV/TripAKm" format="%.1f" unit="A" />
+            </view>
+          </view>
+        </view>
+
+        <!-- Right Mini Navigation Map -->
+        <view class="nav-col">
+          <view class="nav-head">
+            <text class="nav-rem-lbl">Remain :</text>
+            <value class="nav-rem-val" tag="EV/RangeKm" format="%.0f" unit="km" />
+          </view>
+          <image class="nav-map-img" src="assets/nav_map.png" fit="fill" />
+          <text class="nav-foot">NAVIGATION SYSTEM</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Right Giant Circular Dial: 0-280 km/h Speedometer -->
+    <view class="dial-pod">
+      <gauge class="sport-dial" tag="EV/SpeedKmh"
+             min="0" max="280" major-step="40"
+             start-angle="140" sweep-angle="260"
+             needle="true" unit="km/h" />
+    </view>
+  </view>
+
+  <text class="sim-hint">Hold [S] Accelerate · Hold [B] Brake/Regen · [1/2/3/4] Eco/Normal/Sport/Boost · [A/D] Turn · [L] Beam · [Esc] Exit</text>
+</screen>

@@ -1,12 +1,12 @@
 {
   "name": "hhc",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "os": "linux",
   "arch": "x86_64",
   "binary": {
     "path": "bin/hhc_ui_player",
-    "bytes": 2097960,
-    "sha256": "c0ef50b5ac1505fa52d73a45f2ce24be8e04a746a29bbbc0601e67b4ef5fc480"
+    "bytes": 2924176,
+    "sha256": "e0c4193bb53142c727d5f214ce61e3a490ab6e3066ef086a926585c70270dc3f"
   },
   "ai": {
     "llms_txt": "LLMS.txt",
@@ -15,6 +15,7 @@
     "reference": "skills/hhc-hmi/references/REFERENCE.md"
   },
   "examples": [
+    { "name": "ev_dash",  "entry": "examples/ev_dash/index.hmi",     "runner": "examples/ev_dash/run.sh",  "summary": "Dual-dial 1280x480 EV sport instrument cluster (TagEngine + OpenGL ES + needle gauges)" },
     { "name": "portal",   "entry": "examples/portal/index.hmi",      "runner": "examples/portal/run.sh",   "summary": "Multi-page Edge Portal (Dashboard, Devices, Settings)" },
     { "name": "gallery",  "entry": "examples/gallery/index.hmi",     "runner": "examples/gallery/run.sh",  "summary": "Complete widget showcase including tank/thermo warn & alarm zones" },
     { "name": "watch",    "entry": "examples/watch/analog.hmi",      "runner": "examples/watch/run.sh",    "summary": "Analog + digital watch face" },
