@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="watch-move" width="480" height="480" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="watch.js" />
+
+  <tag name="Watch/Steps"  addr="HR:1" type="f32" />
+  <tag name="Watch/Move"   addr="HR:4" type="f32" />
+  <tag name="Watch/Energy" addr="HR:5" type="f32" />
+
+  <view id="stage" class="stage" face="move" on-swipe-end="js:turn(event)">
+    <view class="face">
+      <text class="kicker">MOVE</text>
+      <view class="rings">
+        <view class="ring-col">
+          <gauge class="ring ring-red" tag="Watch/Steps" min="0" max="10000"
+                 start-angle="140" sweep-angle="260" thickness="10" format="%.0f" />
+          <text class="stat-label">STEPS</text>
+        </view>
+        <view class="ring-col">
+          <gauge class="ring ring-green" tag="Watch/Move" min="0" max="60"
+                 start-angle="140" sweep-angle="260" thickness="10" format="%.0f" />
+          <text class="stat-label">MIN</text>
+        </view>
+        <view class="ring-col">
+          <gauge class="ring ring-amber" tag="Watch/Energy" min="0" max="600"
+                 start-angle="140" sweep-angle="260" thickness="10" format="%.0f" />
+          <text class="stat-label">KCAL</text>
+        </view>
+      </view>
+
+      <view class="dots">
+        <view class="dot" />
+        <view class="dot" />
+        <view class="dot on" />
+        <view class="dot" />
+        <view class="dot" />
+      </view>
+
+      <button class="edge edge-left" on-click="nav:analog.hmi"> </button>
+      <button class="edge edge-right" on-click="nav:outdoors.hmi"> </button>
+    </view>
+  </view>
+</screen>

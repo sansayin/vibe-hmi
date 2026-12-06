@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="overview" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+
+  <tags src="tags.hmi" />
+
+  <script src="cdu_logic.js" />
+
+  <include src="header.hmi" title="CDU Liquid Cooling" overview-class="primary" pumps-class="" />
+
+  <alarms style="width: 100%; height: 72px;" />
+
+  <view class="kpi-row">
+    <view class="kpi-card">
+      <text class="kpi-label">COOLANT FLOW (FIT01)</text>
+      <value tag="CDU/Flow_LPM" format="%.1f" unit="L/min" warn-lo="100" alarm-lo="50" class="kpi-value" />
+      <text class="kpi-sub">HR:0 | Nominal 280.0 L/min</text>
+    </view>
+    <view class="kpi-card">
+      <text class="kpi-label">SUPPLY TEMP (TT01)</text>
+      <value tag="CDU/T_Supply" format="%.1f" unit="&#176;C" warn-hi="35" alarm-hi="42" class="kpi-value" />
+      <text class="kpi-sub">HR:1 | Target 28.0 - 36.0 &#176;C</text>
+    </view>
+    <view class="kpi-card">
+      <text class="kpi-label">RETURN TEMP (TT06)</text>
+      <value tag="CDU/T_Return" format="%.1f" unit="&#176;C" warn-hi="45" alarm-hi="52" class="kpi-value" />
+      <text class="kpi-sub">HR:3 | Max Return 50.0 &#176;C</text>
+    </view>
+    <view class="kpi-card">
+      <text class="kpi-label">DIFF PRESSURE (dPT01)</text>
+      <value tag="CDU/DeltaP_bar" format="%.2f" unit="Bar" warn-hi="3.0" alarm-hi="4.0" class="kpi-value" />
+      <text class="kpi-sub">HR:18 | Secondary &#916;P</text>
+    </view>
+  </view>
+
+  <view class="visual-row">
+    <view class="card gauge-card">
+      <view class="card-header">
+        <text class="card-title">P01 MAIN PUMP</text>
+        <led tag="CDU/P01/Run" />
+      </view>
+      <view class="gauge-center">
+        <gauge tag="CDU/P01/Freq_Hz" min="0" max="50"
+               format="%.1f" unit="Hz" thickness="14" class="main-gauge" />
+      </view>
+    </view>
+
+    <view class="card gauge-card">
+      <view class="card-header">
+        <text class="card-title">P02 MAIN PUMP</text>
+        <led tag="CDU/P02/Run" />
+      </view>
+      <view class="gauge-center">
+        <gauge tag="CDU/P02/Freq_Hz" min="0" max="50"
+               format="%.1f" unit="Hz" thickness="14" class="main-gauge" />
+      </view>
+    </view>
+
+    <view class="card tank-card">
+      <text class="card-title">TANK LT11</text>
+      <view class="gauge-center">
+        <tank class="skid-tank" tag="CDU/TankLevel_mm" min="0" max="1000"
+              warn-lo="250" alarm-lo="150" ticks="true" />
+      </view>
+      <value tag="CDU/TankLevel_mm" format="%.0f" unit="mm"
+             warn-lo="250" alarm-lo="150" class="tank-readout" />
+    </view>
+
+    <view class="card control-card">
+      <view class="metric-group">
+        <view class="metric-row">
+          <text class="metric-label">Primary Valve V304</text>
+          <value tag="CDU/Valve_Primary" format="%.1f" unit="%" class="metric-sm" />
+        </view>
+        <bar tag="CDU/Valve_Primary" min="0" max="100" class="h-bar" />
+      </view>
+
+      <view class="metric-group">
+        <view class="metric-row">
+          <text class="metric-label">Bypass HR:22</text>
+          <value tag="CDU/Valve_Bypass" format="%.1f" unit="%" class="metric-sm" />
+        </view>
+        <bar tag="CDU/Valve_Bypass" min="0" max="100" class="h-bar" />
+      </view>
+
+      <view class="metric-row">
+        <text class="metric-label">Outlet Pressure HR:5</text>
+        <value tag="CDU/P_Outlet1" format="%.2f" unit="Bar" class="metric-sm" />
+      </view>
+
+      <view class="divider" />
+
+      <view class="row" style="gap: 8px;">
+        <view class="pump-row" style="flex: 1;">
+          <view class="pump-row-left">
+            <led tag="CDU/Cmd/Start" />
+            <text class="metric-label">Start (HR:85.8)</text>
+          </view>
+          <toggle tag="CDU/Cmd/Start" />
+        </view>
+        <view class="pump-row" style="flex: 1;">
+          <view class="pump-row-left">
+            <led tag="CDU/Cmd/Stop" class="alarm" />
+            <text class="metric-label">Stop (HR:85.9)</text>
+          </view>
+          <toggle tag="CDU/Cmd/Stop" />
+        </view>
+      </view>
+
+      <view class="metric-group">
+        <view class="metric-row">
+          <text class="metric-label">Supply Temp Setpoint (HR:89)</text>
+          <value tag="CDU/SP/Temp_C" format="%.1f" unit="&#176;C" class="metric-sm" />
+        </view>
+        <entry tag="CDU/SP/Temp_C" min="20" max="45" step="0.1" format="%.1f" unit="&#176;C" />
+        <view class="preset-row">
+          <button class="preset-btn" on-click="write:CDU/SP/Temp_C=28.0">28</button>
+          <button class="preset-btn" on-click="write:CDU/SP/Temp_C=32.0">32</button>
+          <button class="preset-btn" on-click="write:CDU/SP/Temp_C=36.0">36</button>
+          <button class="preset-btn" on-click="js:nudgeTemp(-0.5)">-0.5</button>
+          <button class="preset-btn" on-click="js:nudgeTemp(0.5)">+0.5</button>
+          <button class="preset-btn" on-click="js:toggleTempUnit()">C/F</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card trend-card">
+    <view class="card-header">
+      <text class="card-title">SECONDARY FLOW TREND (FIT01)</text>
+      <text class="subtitle">Last 120 Samples (L/min)</text>
+    </view>
+    <trend tag="CDU/Flow_LPM" samples="120" min="0" max="400"
+           warn-lo="100" alarm-lo="50" class="main-trend" />
+  </view>
+</screen>

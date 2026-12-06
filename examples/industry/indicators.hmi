@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="industry-indicators" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="gallery.js" />
+
+  <tag name="Demo/Flow"  addr="HR:100" type="f32" />
+  <tag name="Demo/Temp"  addr="HR:101" type="f32" />
+  <tag name="Demo/Level" addr="HR:102" type="f32" />
+  <tag name="Demo/Power" addr="HR:103" type="f32" />
+  <tag name="Demo/Hot"   addr="HR:104" type="f32" />
+  <tag name="Demo/Warm"  addr="HR:105" type="f32" />
+  <tag name="Demo/Cool"  addr="HR:106" type="f32" />
+  <tag name="Demo/Run"   addr="HR:110.0" type="bool" />
+  <tag name="Demo/Warn"  addr="HR:110.1" type="bool" />
+  <tag name="Demo/Alarm" addr="HR:110.2" type="bool" />
+  <tag name="Demo/Off"   addr="HR:110.3" type="bool" />
+  <tag name="Demo/Mode"  addr="HR:111" type="f32" />
+
+  <view class="header">
+    <view class="titles">
+      <text class="title">Signals</text>
+      <text class="subtitle">Bars, lamps, toggles, radios, and buttons.</text>
+    </view>
+    <view class="nav">
+      <button class="nf" on-click="nav:index.hmi">&#xf015; Home</button>
+      <button class="nf" on-click="nav:images.hmi">&#xf03e; Images</button>
+      <button class="nf" on-click="nav:slides.hmi">&#xf24d; Slides</button>
+      <button class="nf" on-click="nav:widgets.hmi">&#xf1de; Styles</button>
+      <button class="nf" on-click="nav:gauges.hmi">&#xf0e4; Gauges</button>
+      <button class="nf primary" on-click="nav:indicators.hmi">&#xf0eb; Signals</button>
+      <button class="nf" on-click="nav:trends.hmi">&#xf201; Trends</button>
+      <button class="nf" on-click="nav:instruments.hmi">&#xf2c7; Instruments</button>
+      <button class="nf" on-click="nav:alert.hmi">&#xf071; Alert</button>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <text class="panel-title">Horizontal bars</text>
+      <text class="caption">Normal 48</text>
+      <bar class="hbar" tag="Demo/Cool" min="0" max="100" />
+      <text class="caption">Warn 68</text>
+      <bar class="hbar" tag="Demo/Warm" min="0" max="100" warn-hi="60" alarm-hi="85" />
+      <text class="caption">Alarm 92</text>
+      <bar class="hbar" tag="Demo/Hot" min="0" max="100" warn-hi="60" alarm-hi="85" />
+      <text class="caption">Level 41</text>
+      <bar class="hbar" tag="Demo/Level" min="0" max="100" />
+      <view class="row">
+        <button class="grow" on-click="js:nudge('Demo/Level', -10)">-10</button>
+        <button class="grow primary" on-click="js:nudge('Demo/Level', 10)">+10</button>
+      </view>
+    </view>
+
+    <view class="panel skin-mint">
+      <text class="panel-title">Vertical bars</text>
+      <view class="row" style="justify-content: space-between; flex: 1; align-items: flex-end;">
+        <view class="stack" style="flex: 1; align-items: center;">
+          <bar class="vbar" tag="Demo/Cool" min="0" max="100" orientation="vertical" />
+          <text class="caption">Cool</text>
+        </view>
+        <view class="stack" style="flex: 1; align-items: center;">
+          <bar class="vbar" tag="Demo/Flow" min="0" max="100" orientation="vertical" />
+          <text class="caption">Flow</text>
+        </view>
+        <view class="stack" style="flex: 1; align-items: center;">
+          <bar class="vbar" tag="Demo/Warm" min="0" max="100" orientation="vertical" warn-hi="60" alarm-hi="85" />
+          <text class="caption">Warm</text>
+        </view>
+        <view class="stack" style="flex: 1; align-items: center;">
+          <bar class="vbar" tag="Demo/Hot" min="0" max="100" orientation="vertical" alarm-hi="85" />
+          <text class="caption">Hot</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel skin-light">
+      <text class="panel-title">Lamps</text>
+      <view class="spread">
+        <text class="caption">Off</text>
+        <led class="led-lg" tag="Demo/Off" />
+      </view>
+      <view class="spread">
+        <text class="caption">Run</text>
+        <led class="led-lg" tag="Demo/Run" />
+      </view>
+      <view class="spread">
+        <text class="caption">Warn class</text>
+        <led class="led-lg warn" tag="Demo/Warn" />
+      </view>
+      <view class="spread">
+        <text class="caption">Alarm class</text>
+        <led class="led-lg alarm" tag="Demo/Alarm" />
+      </view>
+      <view class="row">
+        <led tag="Demo/Run" />
+        <led tag="Demo/Run" />
+        <led class="warn" tag="Demo/Warn" />
+        <led class="alarm" tag="Demo/Alarm" />
+        <led tag="Demo/Off" />
+      </view>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <text class="panel-title">Toggles</text>
+      <view class="spread">
+        <text class="caption">Run</text>
+        <toggle tag="Demo/Run" />
+      </view>
+      <view class="spread">
+        <text class="caption">Warn</text>
+        <toggle tag="Demo/Warn" />
+      </view>
+      <view class="spread">
+        <text class="caption">Disabled</text>
+        <toggle tag="Demo/Off" disabled="true" />
+      </view>
+      <text class="caption">Mode</text>
+      <select tag="Demo/Mode">
+        <option value="0" selected="true">Auto</option>
+        <option value="1">Manual</option>
+        <option value="2">Local</option>
+      </select>
+      <view class="row">
+        <radio tag="Demo/Mode" value="0" selected="true">Auto</radio>
+        <radio tag="Demo/Mode" value="1">Manual</radio>
+        <radio tag="Demo/Mode" value="2">Local</radio>
+      </view>
+    </view>
+
+    <view class="panel skin-violet">
+      <text class="panel-title">Values</text>
+      <value class="readout-left" tag="Demo/Flow" format="%.1f" unit="%" />
+      <value class="readout" tag="Demo/Temp" format="%.1f" unit="C" />
+      <value class="readout-right" tag="Demo/Power" format="%.0f" unit="kW" />
+      <value class="readout warn" tag="Demo/Warm" format="%.0f" unit="%" />
+      <value class="readout alarm" tag="Demo/Hot" format="%.0f" unit="%" />
+    </view>
+
+    <view class="panel skin-amber">
+      <text class="panel-title">Buttons</text>
+      <view class="row">
+        <button class="sm" on-click="js:nudge('Demo/Flow', 1)">Small</button>
+        <button on-click="js:nudge('Demo/Flow', 5)">Medium</button>
+        <button class="lg" on-click="js:nudge('Demo/Flow', 10)">Large</button>
+      </view>
+      <view class="row">
+        <button class="ok sm" on-click="js:nudge('Demo/Flow', 5)">OK</button>
+        <button class="primary sm" on-click="js:nudge('Demo/Flow', 5)">Primary</button>
+        <button class="warn sm" on-click="js:nudge('Demo/Cool', -5)">Warn</button>
+        <button class="alarm sm" on-click="js:nudge('Demo/Hot', -5)">Alarm</button>
+        <button class="ghost sm" on-click="js:nudge('Demo/Flow', 5)">Ghost</button>
+      </view>
+      <view class="row">
+        <button class="mark sm" on-click="js:nudge('Demo/Flow', 1)">&#xf067;</button>
+        <button class="mark" on-click="js:nudge('Demo/Flow', 5)">&#xf0e7;</button>
+        <button class="mark lg ok" on-click="js:nudge('Demo/Level', 10)">&#xf00c;</button>
+        <button class="mark warn" on-click="js:nudge('Demo/Cool', -5)">&#xf071;</button>
+        <button class="mark alarm" on-click="js:nudge('Demo/Hot', -5)">&#xf04d;</button>
+        <button class="mark" disabled="true">&#xf05e;</button>
+      </view>
+      <button disabled="true">Disabled</button>
+      <view class="row">
+        <button class="grow" on-click="js:nudge('Demo/Cool', -5)">-5</button>
+        <button class="grow" on-click="js:nudge('Demo/Cool', 5)">+5</button>
+        <button class="grow primary" on-click="nav:trends.hmi">Trends</button>
+      </view>
+    </view>
+  </view>
+</screen>

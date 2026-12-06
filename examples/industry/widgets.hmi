@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="industry-widgets" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="gallery.js" />
+
+  <tag name="Demo/Flow"  addr="HR:100" type="f32" />
+  <tag name="Demo/Temp"  addr="HR:101" type="f32" />
+  <tag name="Demo/Level" addr="HR:102" type="f32" />
+  <tag name="Demo/Power" addr="HR:103" type="f32" />
+  <tag name="Demo/Hot"   addr="HR:104" type="f32" />
+  <tag name="Demo/Warm"  addr="HR:105" type="f32" />
+  <tag name="Demo/Cool"  addr="HR:106" type="f32" />
+  <tag name="Demo/Run"   addr="HR:110.0" type="bool" />
+  <tag name="Demo/Warn"  addr="HR:110.1" type="bool" />
+  <tag name="Demo/Alarm" addr="HR:110.2" type="bool" />
+  <tag name="Demo/Off"   addr="HR:110.3" type="bool" />
+
+  <view class="header">
+    <view class="titles">
+      <text class="title">Widget styles</text>
+      <text class="subtitle">Same controls, eight plant bays. Buttons nudge the tag in that card.</text>
+    </view>
+    <view class="nav">
+      <button class="nf" on-click="nav:index.hmi">&#xf015; Home</button>
+      <button class="nf" on-click="nav:images.hmi">&#xf03e; Images</button>
+      <button class="nf" on-click="nav:slides.hmi">&#xf24d; Slides</button>
+      <button class="nf primary" on-click="nav:widgets.hmi">&#xf1de; Styles</button>
+      <button class="nf" on-click="nav:gauges.hmi">&#xf0e4; Gauges</button>
+      <button class="nf" on-click="nav:indicators.hmi">&#xf0eb; Signals</button>
+      <button class="nf" on-click="nav:trends.hmi">&#xf201; Trends</button>
+      <button class="nf" on-click="nav:instruments.hmi">&#xf2c7; Instruments</button>
+      <button class="nf" on-click="nav:alert.hmi">&#xf071; Alert</button>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <text class="panel-title">Steel</text>
+      <gauge tag="Demo/Flow" min="0" max="100" unit="%" style="width: 100%; height: 112px; font-size: 16px;" />
+      <bar class="hbar" tag="Demo/Flow" min="0" max="100" />
+      <view class="row">
+        <led class="led-lg" tag="Demo/Run" />
+        <led class="led-lg warn" tag="Demo/Warn" />
+        <led class="led-lg alarm" tag="Demo/Alarm" />
+        <led class="led-lg" tag="Demo/Off" />
+      </view>
+      <view class="row">
+        <toggle tag="Demo/Run" />
+        <button class="grow" on-click="js:nudge('Demo/Flow', 5)">+5</button>
+      </view>
+    </view>
+
+    <view class="panel skin-amber">
+      <text class="panel-title">Amber bay</text>
+      <gauge tag="Demo/Flow" min="0" max="100" unit="%" style="width: 100%; height: 112px; font-size: 16px;" />
+      <bar class="hbar" tag="Demo/Flow" min="0" max="100" />
+      <view class="row">
+        <led class="led-lg" tag="Demo/Run" />
+        <led class="led-lg warn" tag="Demo/Warn" />
+        <led class="led-lg alarm" tag="Demo/Alarm" />
+        <led class="led-lg" tag="Demo/Off" />
+      </view>
+      <view class="row">
+        <toggle tag="Demo/Run" />
+        <button class="grow" on-click="js:nudge('Demo/Flow', 5)">+5</button>
+      </view>
+    </view>
+
+    <view class="panel skin-alarm">
+      <text class="panel-title">Alarm bay</text>
+      <gauge tag="Demo/Hot" min="0" max="100" unit="%" alarm-hi="80" style="width: 100%; height: 112px; font-size: 16px;" />
+      <bar class="hbar" tag="Demo/Hot" min="0" max="100" alarm-hi="80" />
+      <view class="row">
+        <led class="led-lg" tag="Demo/Run" />
+        <led class="led-lg warn" tag="Demo/Warn" />
+        <led class="led-lg alarm" tag="Demo/Alarm" />
+        <led class="led-lg" tag="Demo/Off" />
+      </view>
+      <view class="row">
+        <toggle tag="Demo/Alarm" />
+        <button class="grow" on-click="js:nudge('Demo/Hot', -5)">-5</button>
+      </view>
+    </view>
+
+    <view class="panel skin-light">
+      <text class="panel-title">Daylight</text>
+      <gauge tag="Demo/Power" min="0" max="100" unit="%" warn-hi="75" alarm-hi="95" style="width: 100%; height: 112px; font-size: 16px;" />
+      <bar class="hbar" tag="Demo/Power" min="0" max="100" warn-hi="75" alarm-hi="95" />
+      <view class="row">
+        <led class="led-lg" tag="Demo/Run" />
+        <led class="led-lg warn" tag="Demo/Warn" />
+        <led class="led-lg alarm" tag="Demo/Alarm" />
+        <led class="led-lg" tag="Demo/Off" />
+      </view>
+      <view class="row">
+        <toggle tag="Demo/Run" />
+        <button class="grow" on-click="js:nudge('Demo/Power', 5)">+5</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel skin-mint">
+      <text class="panel-title">Process</text>
+      <gauge tag="Demo/Level" min="0" max="100" unit="%" style="width: 100%; height: 112px; font-size: 16px;" />
+      <bar class="hbar" tag="Demo/Level" min="0" max="100" />
+      <view class="row">
+        <led class="led-lg" tag="Demo/Run" />
+        <led class="led-lg warn" tag="Demo/Warn" />
+        <led class="led-lg alarm" tag="Demo/Alarm" />
+      </view>
+      <button on-click="js:nudge('Demo/Level', 10)">Level +10</button>
+    </view>
+
+    <view class="panel skin-violet">
+      <text class="panel-title">Utility</text>
+      <gauge tag="Demo/Temp" min="0" max="80" unit="C" style="width: 100%; height: 112px; font-size: 16px;" />
+      <bar class="hbar" tag="Demo/Temp" min="0" max="80" />
+      <view class="row">
+        <led class="led-lg" tag="Demo/Run" />
+        <led class="led-lg warn" tag="Demo/Warn" />
+        <led class="led-lg alarm" tag="Demo/Alarm" />
+      </view>
+      <button on-click="js:nudge('Demo/Temp', 2)">Temp +2</button>
+    </view>
+
+    <view class="panel skin-ink">
+      <text class="panel-title">Ink</text>
+      <gauge tag="Demo/Flow" min="0" max="100" thickness="8" unit="%" style="width: 100%; height: 112px; font-size: 16px;" />
+      <bar class="hbar" tag="Demo/Flow" min="0" max="100" />
+      <view class="row">
+        <led class="led-lg" tag="Demo/Run" />
+        <led class="led-lg warn" tag="Demo/Warn" />
+        <led class="led-lg alarm" tag="Demo/Alarm" />
+      </view>
+      <button on-click="js:nudge('Demo/Flow', -5)">Flow -5</button>
+    </view>
+
+    <view class="panel skin-compact">
+      <text class="panel-title">Compact</text>
+      <gauge tag="Demo/Cool" min="0" max="100" thickness="5" unit="%" style="width: 100%; height: 96px; font-size: 12px;" />
+      <bar class="hbar" tag="Demo/Cool" min="0" max="100" />
+      <view class="row">
+        <led tag="Demo/Run" />
+        <led class="warn" tag="Demo/Warn" />
+        <led class="alarm" tag="Demo/Alarm" />
+        <value tag="Demo/Cool" format="%.0f" unit="%" />
+      </view>
+      <button on-click="js:nudge('Demo/Cool', 5)">+5</button>
+    </view>
+  </view>
+</screen>

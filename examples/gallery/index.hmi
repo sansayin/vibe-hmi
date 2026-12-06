@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="gallery-home" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="gallery.js" />
+
+  <view class="header">
+    <view class="titles">
+      <text class="title">hhc_ui gallery</text>
+      <text class="subtitle">Open with --offline. Dialogs, instruments, styles, gauges, and a pager.</text>
+    </view>
+    <view class="nav">
+      <button class="nf primary" on-click="nav:index.hmi">&#xf015; Home</button>
+      <button class="nf" on-click="nav:images.hmi">&#xf03e; Images</button>
+      <button class="nf" on-click="nav:slides.hmi">&#xf24d; Slides</button>
+      <button class="nf" on-click="nav:widgets.hmi">&#xf1de; Styles</button>
+      <button class="nf" on-click="nav:gauges.hmi">&#xf0e4; Gauges</button>
+      <button class="nf" on-click="nav:indicators.hmi">&#xf0eb; Signals</button>
+      <button class="nf" on-click="nav:trends.hmi">&#xf201; Trends</button>
+      <button class="nf" on-click="nav:instruments.hmi">&#xf2c7; Instruments</button>
+      <button class="nf" on-click="nav:alert.hmi">&#xf071; Alert</button>
+    </view>
+  </view>
+
+  <view class="home-grid">
+    <view class="home-card" on-click="nav:images.hmi">
+      <view class="home-card-head">
+        <text class="home-card-glyph">&#xf03e;</text>
+        <text class="home-card-title">Images</text>
+      </view>
+      <text class="home-card-body">PNG and JPEG. contain, cover, and fill. Opacity, rounded crop, and icons.</text>
+      <button class="primary" on-click="nav:images.hmi">Open</button>
+    </view>
+    <view class="home-card" on-click="nav:widgets.hmi">
+      <view class="home-card-head">
+        <text class="home-card-glyph">&#xf1de;</text>
+        <text class="home-card-title">Styles</text>
+      </view>
+      <text class="home-card-body">The same gauge, bar, lamp, and toggle in eight color skins.</text>
+      <button class="primary" on-click="nav:widgets.hmi">Open</button>
+    </view>
+    <view class="home-card" on-click="nav:gauges.hmi">
+      <view class="home-card-head">
+        <text class="home-card-glyph">&#xf0e4;</text>
+        <text class="home-card-title">Gauges</text>
+      </view>
+      <text class="home-card-body">Sweep, start angle, thickness, and warn or alarm arcs.</text>
+      <button class="primary" on-click="nav:gauges.hmi">Open</button>
+    </view>
+    <view class="home-card" on-click="nav:instruments.hmi">
+      <view class="home-card-head">
+        <text class="home-card-glyph">&#xf2c7;</text>
+        <text class="home-card-title">Instruments</text>
+      </view>
+      <text class="home-card-body">Tank, thermometer, segmented volume, numeric entry, and alarms.</text>
+      <button class="primary" on-click="nav:instruments.hmi">Open</button>
+    </view>
+    <view class="home-card" on-click="nav:alert.hmi">
+      <view class="home-card-head">
+        <text class="home-card-glyph">&#xf071;</text>
+        <text class="home-card-title">Alert</text>
+      </view>
+      <text class="home-card-body">One dialog. Alert has OK. Confirm has Cancel and Confirm. Titles are arguments.</text>
+      <button class="primary" on-click="nav:alert.hmi">Open</button>
+    </view>
+  </view>
+
+  <view class="home-grid">
+    <view class="home-card" on-click="nav:slides.hmi">
+      <view class="home-card-head">
+        <text class="home-card-glyph">&#xf24d;</text>
+        <text class="home-card-title">Slides</text>
+      </view>
+      <text class="home-card-body">Drag a photo sideways. The next page follows, then eases into place.</text>
+      <button class="primary" on-click="nav:slides.hmi">Open</button>
+    </view>
+    <view class="home-card" on-click="nav:indicators.hmi">
+      <view class="home-card-head">
+        <text class="home-card-glyph">&#xf0eb;</text>
+        <text class="home-card-title">Signals</text>
+      </view>
+      <text class="home-card-body">Bars, lamps, toggles, and buttons in several sizes, colors, and icon marks.</text>
+      <button class="primary" on-click="nav:indicators.hmi">Open</button>
+    </view>
+    <view class="home-card" on-click="nav:trends.hmi">
+      <view class="home-card-head">
+        <text class="home-card-glyph">&#xf201;</text>
+        <text class="home-card-title">Trends</text>
+      </view>
+      <text class="home-card-body">Grid on and off, four trace colors. The line builds during the first second.</text>
+      <button class="primary" on-click="nav:trends.hmi">Open</button>
+    </view>
+    <view class="home-card skin-light" on-click="nav:widgets.hmi">
+      <view class="home-card-head">
+        <text class="home-card-glyph">&#xf185;</text>
+        <text class="home-card-title">Light card</text>
+      </view>
+      <text class="home-card-body">Skins are local. This card stays light while the screen stays dark.</text>
+      <button class="primary" on-click="nav:widgets.hmi">Compare styles</button>
+    </view>
+  </view>
+</screen>

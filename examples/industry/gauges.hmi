@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="industry-gauges" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="gallery.js" />
+
+  <tag name="Demo/Flow"  addr="HR:100" type="f32" />
+  <tag name="Demo/Temp"  addr="HR:101" type="f32" />
+  <tag name="Demo/Level" addr="HR:102" type="f32" />
+  <tag name="Demo/Power" addr="HR:103" type="f32" />
+  <tag name="Demo/Hot"   addr="HR:104" type="f32" />
+  <tag name="Demo/Warm"  addr="HR:105" type="f32" />
+  <tag name="Demo/Cool"  addr="HR:106" type="f32" />
+  <tag name="Demo/Run"   addr="HR:110.0" type="bool" />
+
+  <view class="header">
+    <view class="titles">
+      <text class="title">Gauges</text>
+      <text class="subtitle">Sweep, start angle, and thickness. Warn and alarm recolor the arc.</text>
+    </view>
+    <view class="nav">
+      <button class="nf" on-click="nav:index.hmi">&#xf015; Home</button>
+      <button class="nf" on-click="nav:images.hmi">&#xf03e; Images</button>
+      <button class="nf" on-click="nav:slides.hmi">&#xf24d; Slides</button>
+      <button class="nf" on-click="nav:widgets.hmi">&#xf1de; Styles</button>
+      <button class="nf primary" on-click="nav:gauges.hmi">&#xf0e4; Gauges</button>
+      <button class="nf" on-click="nav:indicators.hmi">&#xf0eb; Signals</button>
+      <button class="nf" on-click="nav:trends.hmi">&#xf201; Trends</button>
+      <button class="nf" on-click="nav:instruments.hmi">&#xf2c7; Instruments</button>
+      <button class="nf" on-click="nav:alert.hmi">&#xf071; Alert</button>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <text class="panel-title">270 deg, 12 px</text>
+      <gauge class="gauge" tag="Demo/Flow" min="0" max="100" start-angle="135" sweep-angle="270" thickness="12" unit="%" />
+      <text class="caption">Default industrial arc.</text>
+    </view>
+    <view class="panel skin-mint">
+      <text class="panel-title">Full circle, 8 px</text>
+      <gauge class="gauge" tag="Demo/Temp" min="0" max="80" start-angle="270" sweep-angle="359" thickness="8" unit="C" />
+      <text class="caption">start 270, sweep 359.</text>
+    </view>
+    <view class="panel skin-amber">
+      <text class="panel-title">Semicircle</text>
+      <gauge class="gauge" tag="Demo/Level" min="0" max="100" start-angle="180" sweep-angle="180" thickness="16" unit="%" />
+      <text class="caption">start 180, sweep 180.</text>
+    </view>
+    <view class="panel skin-violet">
+      <text class="panel-title">Quarter, thick</text>
+      <gauge class="gauge" tag="Demo/Power" min="0" max="100" start-angle="180" sweep-angle="90" thickness="28" unit="%" />
+      <text class="caption">thickness 28, sweep 90.</text>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <text class="panel-title">Hairline</text>
+      <gauge class="gauge" tag="Demo/Cool" min="0" max="100" thickness="3" unit="%" />
+      <text class="caption">thickness 3.</text>
+    </view>
+    <view class="panel skin-light">
+      <text class="panel-title">Warn band</text>
+      <gauge class="gauge" tag="Demo/Warm" min="0" max="100" warn-hi="60" alarm-hi="90" unit="%" />
+      <text class="caption">68 is past warn-hi 60.</text>
+    </view>
+    <view class="panel skin-alarm">
+      <text class="panel-title">Alarm band</text>
+      <gauge class="gauge" tag="Demo/Hot" min="0" max="100" warn-hi="70" alarm-hi="85" unit="%" />
+      <text class="caption">92 is past alarm-hi 85.</text>
+    </view>
+    <view class="panel skin-ink">
+      <text class="panel-title">Wide track</text>
+      <gauge class="gauge" tag="Demo/Flow" min="0" max="100" start-angle="90" sweep-angle="270" thickness="22" format="%.0f" unit="%" />
+      <view class="row">
+        <button class="grow" on-click="js:nudge('Demo/Flow', -10)">-10</button>
+        <button class="grow primary" on-click="js:nudge('Demo/Flow', 10)">+10</button>
+      </view>
+    </view>
+  </view>
+</screen>

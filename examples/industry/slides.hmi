@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="industry-slides" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="gallery.js" />
+
+  <view class="header">
+    <view class="titles">
+      <text class="title">Slides</text>
+      <text class="subtitle">Drag sideways. A short drag eases back. Autoplay waits four seconds.</text>
+    </view>
+    <view class="nav">
+      <button class="nf" on-click="nav:index.hmi">&#xf015; Home</button>
+      <button class="nf" on-click="nav:images.hmi">&#xf03e; Images</button>
+      <button class="nf primary" on-click="nav:slides.hmi">&#xf24d; Slides</button>
+      <button class="nf" on-click="nav:widgets.hmi">&#xf1de; Styles</button>
+      <button class="nf" on-click="nav:gauges.hmi">&#xf0e4; Gauges</button>
+      <button class="nf" on-click="nav:indicators.hmi">&#xf0eb; Signals</button>
+      <button class="nf" on-click="nav:trends.hmi">&#xf201; Trends</button>
+      <button class="nf" on-click="nav:instruments.hmi">&#xf2c7; Instruments</button>
+      <button class="nf" on-click="nav:alert.hmi">&#xf071; Alert</button>
+    </view>
+  </view>
+
+  <slide class="pager" fit="cover" interval="4000">
+    <image src="assets/plant.png" />
+    <image src="assets/photo.jpg" />
+    <image src="assets/schematic.png" />
+  </slide>
+
+  <text class="caption">Three pages. The dot follows the page that fills the frame.</text>
+</screen>

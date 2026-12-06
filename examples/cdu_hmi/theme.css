@@ -1,0 +1,401 @@
+:root {
+  --bg-root: #0e1114;
+  --bg-root-hi: #1a1e24;
+  --bg-surface: #242b33;
+  --bg-surface-hi: #323a44;
+  --bg-surface-lo: #1c2128;
+  --bg-surface-alt: #222830;
+  --bg-header: #14181c;
+  --bg-header-hi: #242a32;
+  --border: #2c343d;
+  --border-strong: #3d4652;
+  --text: #e6e8eb;
+  --text-muted: #8b939c;
+  --accent: #c47b12;
+  --accent-hi: #e8a317;
+  --on-accent: #1a1206;
+  --fill-color: #e0a020;
+  --track-color: #14181c;
+  --ok-color: #3ddc6a;
+  --warn-color: #f0b429;
+  --alarm-color: #e23d3d;
+  --readout: #f0c14b;
+  --btn-bg: #2a313a;
+  --btn-hi: #3a424c;
+  --btn-hover: #46505c;
+  --btn-active: #222830;
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+screen[theme="light"] {
+  --bg-root: #d9d3c6;
+  --bg-root-hi: #e7e2d6;
+  --bg-surface: #efeae0;
+  --bg-surface-hi: #f7f3eb;
+  --bg-surface-lo: #e2dccf;
+  --bg-surface-alt: #e8e2d6;
+  --bg-header: #efeae0;
+  --bg-header-hi: #f7f3eb;
+  --border: #cfc6b6;
+  --border-strong: #b7b1a4;
+  --text: #1c2128;
+  --text-muted: #5c564c;
+  --accent: #a15c07;
+  --accent-hi: #c47b12;
+  --on-accent: #1a1206;
+  --fill-color: #b86e0a;
+  --track-color: #cfc6b6;
+  --ok-color: #1f8a45;
+  --warn-color: #a15c07;
+  --alarm-color: #c42727;
+  --readout: #8a5a00;
+  --btn-bg: #d4cfc2;
+  --btn-hi: #ece8dc;
+  --btn-hover: #c8c2b4;
+  --btn-active: #b7b1a4;
+  --shadow: rgba(28, 33, 40, 0.12);
+}
+
+screen {
+  background: linear-gradient(180deg, var(--bg-root-hi), var(--bg-root));
+  color: var(--text);
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 14px;
+  padding: 12px 14px;
+  gap: 10px;
+}
+
+.row {
+  flex-direction: row;
+  align-items: center;
+}
+
+.col {
+  flex-direction: column;
+}
+
+.header {
+  height: 56px;
+  background: linear-gradient(180deg, var(--bg-header-hi), var(--bg-header));
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  padding: 8px 12px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-left {
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.header-titles {
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.header-actions {
+  flex-shrink: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  flex-shrink: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+#calc-power {
+  color: var(--readout);
+  font-weight: bold;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--bg-surface-hi), var(--bg-surface-lo));
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  padding: 12px 14px;
+  flex-direction: column;
+}
+
+.card-header {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+.kpi-row {
+  height: 96px;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.kpi-card {
+  flex: 1;
+  background: linear-gradient(180deg, var(--bg-surface-hi), var(--bg-surface-lo));
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  padding: 12px 14px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  width: 100%;
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--readout);
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.visual-row {
+  height: 318px;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.gauge-card {
+  flex: 1;
+  justify-content: space-between;
+}
+
+.gauge-center {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-gauge {
+  width: 196px;
+  height: 196px;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.tank-card {
+  width: 132px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skid-tank {
+  width: 68px;
+  height: 168px;
+}
+
+.tank-readout {
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--readout);
+}
+
+.control-card {
+  flex: 1.25;
+  justify-content: space-between;
+}
+
+.metric-group {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-label {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.metric-sm {
+  width: 96px;
+  text-align: right;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--readout);
+}
+
+.metric-xs {
+  width: 86px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.h-bar {
+  width: 100%;
+  height: 14px;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border);
+}
+
+.pump-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, var(--bg-surface-hi), var(--bg-surface-alt));
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 8px 12px;
+}
+
+.pump-row-left {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.pump-row-right {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.trend-card {
+  flex: 1;
+  gap: 8px;
+}
+
+.main-trend {
+  width: 100%;
+  flex: 1;
+  min-height: 90px;
+}
+
+button {
+  background: linear-gradient(180deg, var(--btn-hi), var(--btn-bg));
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: var(--btn-hover);
+}
+
+button:active {
+  background-color: var(--btn-active);
+}
+
+button.primary {
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent));
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+button.primary:hover {
+  opacity: 0.92;
+}
+
+button.compact {
+  padding: 7px 10px;
+}
+
+.pump-grid {
+  height: 368px;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.pump-detail-card {
+  flex: 1;
+  justify-content: space-between;
+}
+
+.hydraulics-card {
+  width: 400px;
+  justify-content: space-between;
+}
+
+.preset-row {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.preset-btn {
+  flex: 1;
+  padding: 7px 2px;
+  font-size: 12px;
+}
+
+.kpi-value.warn,
+.metric-sm.warn,
+.tank-readout.warn {
+  color: var(--warn-color);
+}
+
+.kpi-value.alarm,
+.metric-sm.alarm,
+.tank-readout.alarm {
+  color: var(--alarm-color);
+}
+
+value:qual-bad,
+gauge:qual-bad,
+bar:qual-bad,
+led:qual-bad {
+  border: 1px solid var(--alarm-color);
+  border-radius: 2px;
+}
+
+value:qual-stale,
+gauge:qual-stale,
+bar:qual-stale {
+  border: 1px solid var(--warn-color);
+  border-radius: 2px;
+}

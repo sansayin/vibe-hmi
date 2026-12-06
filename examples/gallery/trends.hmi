@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="gallery-trends" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="gallery.js" />
+
+  <tag name="Demo/Flow"  addr="HR:100" type="f32" />
+  <tag name="Demo/Level" addr="HR:102" type="f32" />
+  <tag name="Demo/Hot"   addr="HR:104" type="f32" />
+  <tag name="Demo/Cool"  addr="HR:106" type="f32" />
+
+  <view class="header">
+    <view class="titles">
+      <text class="title">Trends</text>
+      <text class="subtitle">Grid, no grid, and four trace colors. Each trace fills its window.</text>
+    </view>
+    <view class="nav">
+      <button class="nf" on-click="nav:index.hmi">&#xf015; Home</button>
+      <button class="nf" on-click="nav:images.hmi">&#xf03e; Images</button>
+      <button class="nf" on-click="nav:slides.hmi">&#xf24d; Slides</button>
+      <button class="nf" on-click="nav:widgets.hmi">&#xf1de; Styles</button>
+      <button class="nf" on-click="nav:gauges.hmi">&#xf0e4; Gauges</button>
+      <button class="nf" on-click="nav:indicators.hmi">&#xf0eb; Signals</button>
+      <button class="nf primary" on-click="nav:trends.hmi">&#xf201; Trends</button>
+      <button class="nf" on-click="nav:instruments.hmi">&#xf2c7; Instruments</button>
+      <button class="nf" on-click="nav:alert.hmi">&#xf071; Alert</button>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <view class="spread">
+        <text class="panel-title">Flow, grid</text>
+        <value tag="Demo/Flow" format="%.0f" unit="%" />
+      </view>
+      <trend class="trend" tag="Demo/Flow" min="0" max="100" samples="8" />
+      <view class="row">
+        <button class="grow" on-click="js:nudge('Demo/Flow', -8)">-8</button>
+        <button class="grow primary" on-click="js:nudge('Demo/Flow', 8)">+8</button>
+      </view>
+    </view>
+    <view class="panel skin-mint">
+      <view class="spread">
+        <text class="panel-title">Level, no grid</text>
+        <value tag="Demo/Level" format="%.0f" unit="%" />
+      </view>
+      <trend class="trend" tag="Demo/Level" min="0" max="100" samples="5" grid="false" />
+      <button on-click="js:nudge('Demo/Level', 6)">Level +6</button>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel skin-alarm">
+      <view class="spread">
+        <text class="panel-title">Hot, alarm color</text>
+        <value tag="Demo/Hot" format="%.0f" unit="%" />
+      </view>
+      <trend class="trend" tag="Demo/Hot" min="0" max="100" samples="4" alarm-hi="80" />
+    </view>
+    <view class="panel skin-amber">
+      <view class="spread">
+        <text class="panel-title">Cool, amber</text>
+        <value tag="Demo/Cool" format="%.0f" unit="%" />
+      </view>
+      <trend class="trend" tag="Demo/Cool" min="0" max="100" samples="4" grid="false" />
+    </view>
+    <view class="panel skin-ink">
+      <view class="spread">
+        <text class="panel-title">Flow, ink</text>
+        <value tag="Demo/Flow" format="%.0f" unit="%" />
+      </view>
+      <trend class="trend" tag="Demo/Flow" min="0" max="100" samples="8" />
+    </view>
+  </view>
+</screen>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fragment>
+  <view class="navbar">
+    <view class="brand-group">
+      <view class="brand-badge">
+        <text class="brand-mark">H</text>
+      </view>
+      <view class="brand-titles">
+        <text class="brand-title">HHC Edge Portal</text>
+        <text class="brand-sub">{subtitle}</text>
+      </view>
+    </view>
+
+    <view class="nav-links">
+      <button class="{nav-home}" on-click="nav:index.hmi">Dashboard</button>
+      <button class="{nav-devices}" on-click="nav:devices.hmi">Devices</button>
+      <button class="{nav-settings}" on-click="nav:settings.hmi">Settings</button>
+    </view>
+
+    <view class="nav-right">
+      <view class="live-pill">
+        <led tag="Portal/Online" />
+        <text class="live-label">ONLINE</text>
+      </view>
+      <text id="hdr-clock" class="hdr-clock">00:00:00</text>
+      <button class="btn-ghost" on-click="theme:toggle">Theme</button>
+    </view>
+  </view>
+</fragment>

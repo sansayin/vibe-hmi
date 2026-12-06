@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="watch-heart" width="480" height="480" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="watch.js" />
+
+  <tag name="Watch/Heart" addr="HR:2" type="f32" />
+
+  <view id="stage" class="stage" face="heart" on-swipe-end="js:turn(event)">
+    <view class="face">
+      <text class="kicker">HEART</text>
+      <value id="bpm" tag="Watch/Heart" format="%.0f" class="bpm" />
+      <text class="stat-label">BPM</text>
+      <trend class="trace" tag="Watch/Heart" min="40" max="160" samples="16" />
+
+      <view class="dots">
+        <view class="dot" />
+        <view class="dot" />
+        <view class="dot" />
+        <view class="dot" />
+        <view class="dot on" />
+      </view>
+
+      <button class="edge edge-left" on-click="nav:outdoors.hmi"> </button>
+      <button class="edge edge-right" on-click="nav:clock.hmi"> </button>
+    </view>
+  </view>
+</screen>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="watch-clock" width="480" height="480" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="watch.js" />
+
+  <tag name="Watch/Steps"   addr="HR:1" type="f32" />
+  <tag name="Watch/Heart"   addr="HR:2" type="f32" />
+  <tag name="Watch/Battery" addr="HR:3" type="f32" />
+  <tag name="Watch/Second"  addr="HR:7" type="f32" />
+
+  <view id="stage" class="stage" face="clock" on-swipe-end="js:turn(event)">
+    <view class="crown" />
+    <view class="crown-btn" />
+    <view class="face">
+      <gauge class="sec-ring" tag="Watch/Second" min="0" max="60"
+             start-angle="-90" sweep-angle="360" thickness="4"
+             ticks="false" format=" " />
+
+      <text class="tick tick-12">12</text>
+      <text class="tick tick-3">3</text>
+      <text class="tick tick-9">9</text>
+
+      <view class="time-row">
+        <text id="time" class="time">00:00</text>
+        <view class="sec-col">
+          <text id="ampm" class="ampm">24H</text>
+          <text id="sec" class="sec">00</text>
+        </view>
+      </view>
+      <view class="day-pill">
+        <text id="day" class="day">---</text>
+      </view>
+
+      <view class="stats">
+        <view class="stat">
+          <value tag="Watch/Steps" format="%.0f" class="stat-value" />
+          <text class="stat-label">STEPS</text>
+        </view>
+        <view class="stat">
+          <value tag="Watch/Heart" format="%.0f" class="stat-value" />
+          <text class="stat-label">BPM</text>
+        </view>
+        <view class="stat">
+          <bar tag="Watch/Battery" min="0" max="100" class="battery" />
+          <text class="stat-label">BATT</text>
+        </view>
+      </view>
+
+      <view class="dots">
+        <view class="dot on" />
+        <view class="dot" />
+        <view class="dot" />
+        <view class="dot" />
+        <view class="dot" />
+      </view>
+
+      <button class="edge edge-left" on-click="nav:heart.hmi"> </button>
+      <button class="edge edge-right" on-click="nav:analog.hmi"> </button>
+    </view>
+  </view>
+</screen>

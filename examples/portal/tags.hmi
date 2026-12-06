@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tags>
+  <tag name="Portal/Online"      addr="C:0"  type="bool" />
+  <tag name="Portal/NodesOnline" addr="HR:1"  type="u16" />
+  <tag name="Portal/CpuPct"      addr="HR:2"  type="f32" unit="%" min="0" max="100" warn-hi="75" alarm-hi="90" />
+  <tag name="Portal/MemPct"      addr="HR:3"  type="f32" unit="%" min="0" max="100" warn-hi="80" alarm-hi="92" />
+  <tag name="Portal/DiskPct"     addr="HR:4"  type="f32" unit="%" min="0" max="100" warn-hi="85" alarm-hi="95" />
+  <tag name="Portal/Throughput"  addr="HR:5"  type="f32" unit="req/s" min="0" max="1200" />
+  <tag name="Portal/LatencyMs"   addr="HR:6"  type="f32" unit="ms" min="0" max="200" warn-hi="80" alarm-hi="150" />
+  <tag name="Portal/RackTemp"    addr="HR:7"  type="f32" unit="C" min="10" max="80" warn-hi="55" alarm-hi="68" />
+
+  <tag name="Portal/Dev1/Online" addr="C:1"  type="bool" />
+  <tag name="Portal/Dev1/Load"   addr="HR:10" type="f32" unit="%" min="0" max="100" />
+  <tag name="Portal/Dev1/Temp"   addr="HR:11" type="f32" unit="C" min="10" max="80" />
+  <tag name="Portal/Dev2/Online" addr="C:2"  type="bool" />
+  <tag name="Portal/Dev2/Load"   addr="HR:12" type="f32" unit="%" min="0" max="100" />
+  <tag name="Portal/Dev2/Temp"   addr="HR:13" type="f32" unit="C" min="10" max="80" />
+  <tag name="Portal/Dev3/Online" addr="C:3"  type="bool" />
+  <tag name="Portal/Dev3/Load"   addr="HR:14" type="f32" unit="%" min="0" max="100" />
+  <tag name="Portal/Dev3/Temp"   addr="HR:15" type="f32" unit="C" min="10" max="80" />
+
+  <tag name="Portal/Cfg/PollMs"     addr="HR:20" type="u16" unit="ms" min="50" max="5000" />
+  <tag name="Portal/Cfg/AlertTemp"  addr="HR:21" type="f32" unit="C" min="30" max="85" />
+  <tag name="Portal/Cfg/MaxRetries" addr="HR:22" type="u16" min="1" max="10" />
+  <tag name="Portal/Cfg/Brightness" addr="HR:23" type="f32" unit="%" min="10" max="100" />
+  <tag name="Portal/Cfg/LogLevel"   addr="HR:24" type="u16" />
+  <tag name="Portal/Cfg/Region"     addr="HR:25" type="u16" />
+  <tag name="Portal/Cfg/OpMode"     addr="HR:26" type="u16" />
+  <tag name="Portal/Cfg/Telemetry"  addr="C:10" type="bool" />
+  <tag name="Portal/Cfg/Maint"      addr="C:11" type="bool" />
+  <tag name="Portal/Cfg/Alerts"     addr="C:12" type="bool" />
+</tags>

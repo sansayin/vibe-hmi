@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="industry-images" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="gallery.js" />
+
+  <view class="header">
+    <view class="titles">
+      <text class="title">Images</text>
+      <text class="subtitle">PNG and JPEG. contain keeps the whole frame. cover crops. fill stretches.</text>
+    </view>
+    <view class="nav">
+      <button class="nf" on-click="nav:index.hmi">&#xf015; Home</button>
+      <button class="nf primary" on-click="nav:images.hmi">&#xf03e; Images</button>
+      <button class="nf" on-click="nav:slides.hmi">&#xf24d; Slides</button>
+      <button class="nf" on-click="nav:widgets.hmi">&#xf1de; Styles</button>
+      <button class="nf" on-click="nav:gauges.hmi">&#xf0e4; Gauges</button>
+      <button class="nf" on-click="nav:indicators.hmi">&#xf0eb; Signals</button>
+      <button class="nf" on-click="nav:trends.hmi">&#xf201; Trends</button>
+      <button class="nf" on-click="nav:instruments.hmi">&#xf2c7; Instruments</button>
+      <button class="nf" on-click="nav:alert.hmi">&#xf071; Alert</button>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <text class="panel-title">contain</text>
+      <image class="shot" src="assets/plant.png" fit="contain" />
+      <text class="caption">Full PNG, letterboxed.</text>
+    </view>
+    <view class="panel">
+      <text class="panel-title">cover</text>
+      <image class="shot" src="assets/plant.png" fit="cover" />
+      <text class="caption">Fills the box, crops the corners.</text>
+    </view>
+    <view class="panel">
+      <text class="panel-title">fill</text>
+      <image class="shot" src="assets/plant.png" fit="fill" />
+      <text class="caption">Stretches the PNG to the box.</text>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <text class="panel-title">JPEG contain</text>
+      <image class="shot-lg" src="assets/photo.jpg" fit="contain" />
+    </view>
+    <view class="panel">
+      <text class="panel-title">rounded cover</text>
+      <image class="shot-lg" src="assets/photo.jpg" fit="cover" style="border-radius: 28px; opacity: 0.92;" />
+    </view>
+    <view class="panel">
+      <text class="panel-title">opacity 0.4</text>
+      <image class="shot-lg" src="assets/schematic.png" fit="contain" style="opacity: 0.4;" />
+    </view>
+    <view class="panel">
+      <text class="panel-title">icons and badge</text>
+      <view class="row">
+        <image class="icon" src="assets/pump.png" fit="contain" />
+        <image class="icon" src="assets/valve.png" fit="contain" />
+        <image class="icon" src="assets/tank.png" fit="contain" />
+        <image class="icon" src="assets/alarm.png" fit="contain" />
+      </view>
+      <image class="badge" src="assets/badge.png" fit="contain" />
+      <text class="caption">PNG icons with a transparent margin.</text>
+    </view>
+  </view>
+</screen>

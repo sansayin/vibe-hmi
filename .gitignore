@@ -1,0 +1,8 @@
+# Track showcase screenshots and bundled example assets
+!screenshots/*.png
+!examples/*/assets/*.png
+
+# Ignore transient runtime outputs when running examples
+examples/*/out/
+examples/*/hhc-tags/
+*.tmp

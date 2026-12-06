@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fragment>
+  <view class="header">
+    <view class="header-left">
+      <view class="status">
+        <led id="running-led" tag="CDU/Sys/Running" />
+        <text class="status-label">Run</text>
+      </view>
+      <view class="status">
+        <led tag="CDU/Sys/Auto" />
+        <text class="status-label">Auto</text>
+      </view>
+      <view class="status">
+        <led id="heartbeat-led" tag="CDU/Sys/Heartbeat" />
+        <text class="status-label">Beat</text>
+      </view>
+      <view class="status">
+        <led tag="CDU/Alarm/Leak" class="alarm" />
+        <text class="status-label">Leak</text>
+      </view>
+      <view class="header-titles">
+        <text class="title">{title}</text>
+        <text id="calc-power" class="subtitle">Modbus TCP 127.0.0.1:5020</text>
+      </view>
+    </view>
+    <view class="header-actions">
+      <button class="{overview-class}" on-click="nav:overview.hmi">Overview</button>
+      <button class="{pumps-class}" on-click="nav:pumps.hmi">Pumps</button>
+      <button on-click="theme:toggle">Theme</button>
+      <button class="compact" on-click="zoom:out">-</button>
+      <button class="compact" on-click="zoom:reset">100%</button>
+      <button class="compact" on-click="zoom:in">+</button>
+    </view>
+  </view>
+</fragment>

@@ -1,0 +1,34 @@
+{
+  "name": "hhc",
+  "version": "0.1.0",
+  "os": "linux",
+  "arch": "x86_64",
+  "binary": {
+    "path": "bin/hhc_ui_player",
+    "bytes": 2097960,
+    "sha256": "c0ef50b5ac1505fa52d73a45f2ce24be8e04a746a29bbbc0601e67b4ef5fc480"
+  },
+  "ai": {
+    "llms_txt": "LLMS.txt",
+    "agents_md": "AGENTS.md",
+    "skill": "skills/hhc-hmi/SKILL.md",
+    "reference": "skills/hhc-hmi/references/REFERENCE.md"
+  },
+  "examples": [
+    { "name": "portal",   "entry": "examples/portal/index.hmi",      "runner": "examples/portal/run.sh",   "summary": "Multi-page Edge Portal (Dashboard, Devices, Settings)" },
+    { "name": "gallery",  "entry": "examples/gallery/index.hmi",     "runner": "examples/gallery/run.sh",  "summary": "Complete widget showcase including tank/thermo warn & alarm zones" },
+    { "name": "watch",    "entry": "examples/watch/analog.hmi",      "runner": "examples/watch/run.sh",    "summary": "Analog + digital watch face" },
+    { "name": "industry", "entry": "examples/industry/index.hmi",    "runner": "examples/industry/run.sh", "summary": "Industrial process HMI" },
+    { "name": "cdu_hmi",  "entry": "examples/cdu_hmi/overview.hmi",  "runner": "examples/cdu_hmi/run.sh",  "summary": "Liquid cooling CDU HMI" },
+    { "name": "frame",    "entry": "examples/frame/index.hmi",       "runner": "examples/frame/run.sh",    "summary": "Multi-screen frame navigation template" }
+  ],
+  "widgets": [
+    "view", "text", "button", "value", "toggle", "bar", "tank", "thermo",
+    "segments", "gauge", "clock", "led", "trend", "image", "slide",
+    "select", "radio", "entry", "alarms"
+  ],
+  "connectors": {
+    "northbound": ["opcua", "http_rest", "prometheus", "modbus_slave", "mqtt"],
+    "southbound": ["modbus_tcp", "s7", "eip_cip", "socketcan_j1939"]
+  }
+}

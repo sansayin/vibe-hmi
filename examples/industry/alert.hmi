@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="industry-alert" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="gallery.js" />
+  <script>
+    ui.alert("Pump interlock is open");
+  </script>
+
+  <tag name="Demo/Level" addr="HR:102" type="f32" />
+  <tag name="Demo/Run" addr="HR:110.0" type="bool" />
+
+  <view class="header">
+    <view class="titles">
+      <text class="title">Alert</text>
+      <text class="subtitle">One dialog. The call returns at once. OK, Enter, or Escape closes an alert.</text>
+    </view>
+    <view class="nav">
+      <button class="nf" on-click="nav:index.hmi">&#xf015; Home</button>
+      <button class="nf" on-click="nav:images.hmi">&#xf03e; Images</button>
+      <button class="nf" on-click="nav:slides.hmi">&#xf24d; Slides</button>
+      <button class="nf" on-click="nav:widgets.hmi">&#xf1de; Styles</button>
+      <button class="nf" on-click="nav:gauges.hmi">&#xf0e4; Gauges</button>
+      <button class="nf" on-click="nav:indicators.hmi">&#xf0eb; Signals</button>
+      <button class="nf" on-click="nav:trends.hmi">&#xf201; Trends</button>
+      <button class="nf" on-click="nav:instruments.hmi">&#xf2c7; Instruments</button>
+      <button class="nf primary" on-click="nav:alert.hmi">&#xf071; Alert</button>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <text class="panel-title">Alert</text>
+      <text class="caption">ui.alert(text) or ui.alert(text, okTitle). One button, and it only closes.</text>
+      <view class="row">
+        <button class="nf primary" on-click="js:ui.alert('Pump interlock is open')">&#xf071; Interlock</button>
+        <button class="nf" on-click="js:ui.alert('Pump interlock is open', 'Got it')">&#xf00c; Got it</button>
+      </view>
+      <text class="panel-title">Confirm</text>
+      <text class="caption">ui.confirm(text, action, confirmTitle, cancelTitle). Cancel closes. Confirm runs the action.</text>
+      <button class="nf" on-click="js:ui.confirm('Stop the pump?', 'write:Demo/Run=0', 'Stop', 'Keep')">&#xf04d; Stop the pump</button>
+    </view>
+    <view class="panel">
+      <text class="panel-title">Level</text>
+      <tank tag="Demo/Level" min="0" max="100" class="inst-tank" show-value="true" drag="true" />
+      <text class="caption">Touches land on the dialog while it is open.</text>
+    </view>
+  </view>
+</screen>

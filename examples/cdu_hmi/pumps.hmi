@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="pumps" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+
+  <tags src="tags.hmi" />
+
+  <script src="cdu_logic.js" />
+
+  <include src="header.hmi" title="CDU Pumps" overview-class="" pumps-class="primary" />
+
+  <alarms style="width: 100%; height: 72px;" />
+
+  <view class="pump-grid">
+    <view class="card pump-detail-card">
+      <view class="card-header">
+        <view class="header-left">
+          <led tag="CDU/P01/Run" />
+          <text class="card-title">P01 MAIN PUMP</text>
+        </view>
+        <text class="subtitle">HR:70.8</text>
+      </view>
+      <view class="gauge-center">
+        <gauge tag="CDU/P01/Freq_Hz" min="0" max="50"
+               format="%.1f" unit="Hz" thickness="14" class="main-gauge" />
+      </view>
+      <view class="metric-row">
+        <text class="subtitle">Freq HR:47</text>
+        <value tag="CDU/P01/Freq_Hz" format="%.1f" unit="Hz" class="metric-sm" />
+      </view>
+    </view>
+
+    <view class="card pump-detail-card">
+      <view class="card-header">
+        <view class="header-left">
+          <led tag="CDU/P02/Run" />
+          <text class="card-title">P02 MAIN PUMP</text>
+        </view>
+        <text class="subtitle">HR:70.9</text>
+      </view>
+      <view class="gauge-center">
+        <gauge tag="CDU/P02/Freq_Hz" min="0" max="50"
+               format="%.1f" unit="Hz" thickness="14" class="main-gauge" />
+      </view>
+      <view class="metric-row">
+        <text class="subtitle">Freq HR:48</text>
+        <value tag="CDU/P02/Freq_Hz" format="%.1f" unit="Hz" class="metric-sm" />
+      </view>
+    </view>
+
+    <view class="card pump-detail-card">
+      <view class="card-header">
+        <view class="header-left">
+          <led tag="CDU/P03/Run" />
+          <text class="card-title">P03 MAIN PUMP</text>
+        </view>
+        <text class="subtitle">HR:70.10</text>
+      </view>
+      <view class="gauge-center">
+        <gauge tag="CDU/P03/Freq_Hz" min="0" max="50"
+               format="%.1f" unit="Hz" thickness="14" class="main-gauge" />
+      </view>
+      <view class="metric-row">
+        <text class="subtitle">Freq HR:49</text>
+        <value tag="CDU/P03/Freq_Hz" format="%.1f" unit="Hz" class="metric-sm" />
+      </view>
+    </view>
+
+    <view class="card hydraulics-card">
+      <view class="card-header">
+        <text class="card-title">REMOTE &amp; SETPOINTS</text>
+        <text class="subtitle">HR:85 / 87-89</text>
+      </view>
+
+      <view class="row" style="gap: 8px;">
+        <view class="pump-row" style="flex: 1;">
+          <view class="pump-row-left">
+            <led tag="CDU/Cmd/Start" />
+            <text class="metric-label">Start</text>
+          </view>
+          <toggle tag="CDU/Cmd/Start" />
+        </view>
+        <view class="pump-row" style="flex: 1;">
+          <view class="pump-row-left">
+            <led tag="CDU/Cmd/Stop" class="alarm" />
+            <text class="metric-label">Stop</text>
+          </view>
+          <toggle tag="CDU/Cmd/Stop" />
+        </view>
+      </view>
+
+      <view class="divider" />
+
+      <view class="metric-group">
+        <view class="metric-row">
+          <text class="metric-label">Diff Pressure SP (HR:87)</text>
+          <value tag="CDU/SP/DeltaP_bar" format="%.2f" unit="Bar" class="metric-sm" />
+        </view>
+        <entry tag="CDU/SP/DeltaP_bar" min="0" max="5" step="0.01" format="%.2f" unit="Bar" style="width: 100%;" />
+        <view class="preset-row">
+          <button class="preset-btn" on-click="write:CDU/SP/DeltaP_bar=1.50">1.50 Bar</button>
+          <button class="preset-btn" on-click="write:CDU/SP/DeltaP_bar=2.00">2.00 Bar</button>
+          <button class="preset-btn" on-click="write:CDU/SP/DeltaP_bar=2.50">2.50 Bar</button>
+        </view>
+      </view>
+
+      <view class="metric-group">
+        <view class="metric-row">
+          <text class="metric-label">Flow Target SP (HR:88)</text>
+          <value tag="CDU/SP/Flow_LPM" format="%.1f" unit="L/min" class="metric-sm" />
+        </view>
+        <entry tag="CDU/SP/Flow_LPM" min="0" max="400" step="1" format="%.0f" unit="L/min" style="width: 100%;" />
+        <view class="preset-row">
+          <button class="preset-btn" on-click="write:CDU/SP/Flow_LPM=200">200</button>
+          <button class="preset-btn" on-click="write:CDU/SP/Flow_LPM=280">280</button>
+          <button class="preset-btn" on-click="write:CDU/SP/Flow_LPM=350">350</button>
+        </view>
+      </view>
+
+      <view class="metric-group">
+        <view class="metric-row">
+          <text class="metric-label">Supply Temp SP (HR:89)</text>
+          <value tag="CDU/SP/Temp_C" format="%.1f" unit="&#176;C" class="metric-sm" />
+        </view>
+        <entry tag="CDU/SP/Temp_C" min="20" max="45" step="0.1" format="%.1f" unit="&#176;C" style="width: 100%;" />
+        <view class="preset-row">
+          <button class="preset-btn" on-click="write:CDU/SP/Temp_C=28">28</button>
+          <button class="preset-btn" on-click="write:CDU/SP/Temp_C=32">32</button>
+          <button class="preset-btn" on-click="write:CDU/SP/Temp_C=36">36</button>
+          <button class="preset-btn" on-click="js:nudgeTemp(-0.5)">-0.5</button>
+          <button class="preset-btn" on-click="js:nudgeTemp(0.5)">+0.5</button>
+          <button class="preset-btn" on-click="js:toggleTempUnit()">C/F</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card trend-card">
+    <view class="card-header">
+      <text class="card-title">SECONDARY FLOW RATE TREND (FIT01)</text>
+      <value tag="CDU/Flow_LPM" format="%.1f" unit="L/min" warn-lo="100" alarm-lo="50" class="metric-sm" />
+    </view>
+    <trend tag="CDU/Flow_LPM" samples="120" min="0" max="400"
+           warn-lo="100" alarm-lo="50" class="main-trend" />
+  </view>
+</screen>

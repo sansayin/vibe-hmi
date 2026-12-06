@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="portal-devices" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <tags src="tags.hmi" />
+  <script src="portal.js" />
+
+  <include src="navbar.hmi"
+           subtitle="Connected Edge Nodes &amp; PLCs"
+           nav-home="nav-btn"
+           nav-devices="nav-btn active"
+           nav-settings="nav-btn" />
+
+  <view class="page">
+    <view class="page-head">
+      <view style="flex-direction: column; gap: 2px;">
+        <text class="page-title">Device Fleet</text>
+        <text class="page-desc">Monitor live load, thermal status, and toggle node availability</text>
+      </view>
+      <text id="status-banner" class="status-banner">3 devices connected</text>
+    </view>
+
+    <view class="toolbar">
+      <view class="toolbar-group">
+        <text class="card-sub">Zone:</text>
+        <select tag="Portal/Cfg/Region" style="width: 170px;">
+          <option value="0">All Zones</option>
+          <option value="1">Plant Floor A</option>
+          <option value="2">Cooling Hall B</option>
+        </select>
+        <text class="card-sub">Telemetry Stream:</text>
+        <toggle tag="Portal/Cfg/Telemetry" />
+      </view>
+      <button class="btn-secondary" on-click="js:refreshNow()">Poll All Nodes</button>
+    </view>
+
+    <view class="dev-grid">
+      <view class="dev-card">
+        <view class="dev-head">
+          <view style="flex-direction: column; gap: 2px;">
+            <text class="dev-name">Edge Gateway 01</text>
+            <text class="card-sub">10.0.1.10  •  ARM64 Linux</text>
+          </view>
+          <led tag="Portal/Dev1/Online" />
+        </view>
+        <view class="dev-gauge-wrap">
+          <gauge class="dev-gauge" tag="Portal/Dev1/Load" min="0" max="100" unit="%" format="%.0f" setpoint="70" />
+        </view>
+        <view class="meter-row">
+          <text class="meter-name">Board Temp</text>
+          <bar class="meter-bar" tag="Portal/Dev1/Temp" min="10" max="80" warn-hi="55" alarm-hi="70" />
+          <value class="meter-val" tag="Portal/Dev1/Temp" format="%.1f" unit="C" />
+        </view>
+        <view class="dev-foot">
+          <view style="flex-direction: row; align-items: center; gap: 8px;">
+            <toggle tag="Portal/Dev1/Online" />
+            <text class="card-sub">Enabled</text>
+          </view>
+          <button class="btn-secondary" on-click="js:restartDevice('Edge Gateway 01')">Restart</button>
+        </view>
+      </view>
+
+      <view class="dev-card">
+        <view class="dev-head">
+          <view style="flex-direction: column; gap: 2px;">
+            <text class="dev-name">PLC-Main-A</text>
+            <text class="card-sub">10.0.1.21  •  Modbus TCP</text>
+          </view>
+          <led tag="Portal/Dev2/Online" />
+        </view>
+        <view class="dev-gauge-wrap">
+          <gauge class="dev-gauge" tag="Portal/Dev2/Load" min="0" max="100" unit="%" format="%.0f" setpoint="75" />
+        </view>
+        <view class="meter-row">
+          <text class="meter-name">Board Temp</text>
+          <bar class="meter-bar" tag="Portal/Dev2/Temp" min="10" max="80" warn-hi="55" alarm-hi="70" />
+          <value class="meter-val" tag="Portal/Dev2/Temp" format="%.1f" unit="C" />
+        </view>
+        <view class="dev-foot">
+          <view style="flex-direction: row; align-items: center; gap: 8px;">
+            <toggle tag="Portal/Dev2/Online" />
+            <text class="card-sub">Enabled</text>
+          </view>
+          <button class="btn-secondary" on-click="js:restartDevice('PLC-Main-A')">Restart</button>
+        </view>
+      </view>
+
+      <view class="dev-card">
+        <view class="dev-head">
+          <view style="flex-direction: column; gap: 2px;">
+            <text class="dev-name">Sensor Hub B</text>
+            <text class="card-sub">10.0.1.34  •  OPC UA / MQTT</text>
+          </view>
+          <led tag="Portal/Dev3/Online" />
+        </view>
+        <view class="dev-gauge-wrap">
+          <gauge class="dev-gauge" tag="Portal/Dev3/Load" min="0" max="100" unit="%" format="%.0f" setpoint="65" />
+        </view>
+        <view class="meter-row">
+          <text class="meter-name">Board Temp</text>
+          <bar class="meter-bar" tag="Portal/Dev3/Temp" min="10" max="80" warn-hi="55" alarm-hi="70" />
+          <value class="meter-val" tag="Portal/Dev3/Temp" format="%.1f" unit="C" />
+        </view>
+        <view class="dev-foot">
+          <view style="flex-direction: row; align-items: center; gap: 8px;">
+            <toggle tag="Portal/Dev3/Online" />
+            <text class="card-sub">Enabled</text>
+          </view>
+          <button class="btn-secondary" on-click="js:restartDevice('Sensor Hub B')">Restart</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</screen>

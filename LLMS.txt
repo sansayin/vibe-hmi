@@ -1,0 +1,21 @@
+# Vibe-HMI (HHC Runtime)
+
+> Lightweight vector HMI & industrial edge portal runtime (XML markup + curated CSS Flexbox + QuickJS + TagEngine).
+
+## Start Here (AI Agents)
+- [AGENTS.md](AGENTS.md): Mandatory authoring, validation (`--check`), and visual PNG verification loop.
+- [skills/hhc-hmi/SKILL.md](skills/hhc-hmi/SKILL.md): Complete agent skill for building HHC screens, styles, scripts, and industrial telemetry bindings.
+- [skills/hhc-hmi/references/REFERENCE.md](skills/hhc-hmi/references/REFERENCE.md): Exact widgets, attributes, CSS properties/tokens, Modbus address syntax, QuickJS API, and CLI flags.
+- [MANIFEST.json](MANIFEST.json): Machine-readable inventory of binary, examples, widgets, and connectors.
+
+## Runtime Binary
+- `bin/hhc_ui_player`: Standalone Linux executable (SDL2 interactive window + headless PNG renderer + `--check` linter).
+- Always pass `--font-dir ./fonts` when invoking directly outside an example `run.sh`.
+
+## Examples (Best Starting Templates)
+- `examples/portal/`: Modern multi-page web portal (Dashboard, Devices, Settings) with shared `<fragment>` navbar, dark/light themes, live `<trend>`, `<gauge>`, `<alarms>`, and QuickJS telemetry.
+- `examples/gallery/`: Showcase of every HHC widget (`<tank>`, `<thermo>` with warn/alarm zones, `<gauge>`, `<segments>`, `<trend>`, `<entry>`, `<select>`, `<radio>`, `<toggle>`, `<alarms>`).
+- `examples/watch/`: Analog watch face (`<clock>`) with inset digital time and dark/light themes.
+- `examples/industry/`: Industrial process screen with PLC tags, tanks, pumps, and alarms.
+- `examples/cdu_hmi/`: Liquid cooling CDU HMI example.
+- `examples/frame/`: Multi-screen shell/frame navigation template.

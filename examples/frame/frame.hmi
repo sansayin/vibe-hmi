@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="digital-frame" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="frame.css" />
+  <script src="frame.js" />
+
+  <view class="top">
+    <view class="brand">
+      <text class="brand-name">Digital frame</text>
+      <text class="brand-sub">Drag a print, or wait four seconds.</text>
+    </view>
+    <view class="clock-block">
+      <text id="clock" class="clock">00:00</text>
+      <text id="date" class="date"> </text>
+    </view>
+  </view>
+
+  <view class="mat">
+    <view id="stage" class="stage"
+          on-swipe-move="js:dragMove(event.dx, event.width)"
+          on-swipe-end="js:dragEnd(event.dx, event.width)">
+      <image id="photo" class="slide" src="assets/coast.jpg" fit="cover" />
+      <image id="incoming" class="slide slide-next" fit="cover" />
+    </view>
+  </view>
+
+  <view class="caption">
+    <view class="titles">
+      <text id="title" class="title">North coast</text>
+      <text id="place" class="place">Dusk over still water</text>
+    </view>
+    <text id="count" class="count">1  /  5</text>
+  </view>
+
+  <view class="bar">
+    <view class="controls">
+      <button on-click="js:prev()">Prev</button>
+      <button id="play" class="primary" on-click="js:togglePlay()">Pause</button>
+      <button on-click="js:next()">Next</button>
+      <button id="fitbtn" on-click="js:toggleFit()">Cover</button>
+    </view>
+    <view class="thumbs">
+      <image id="thumb0" class="thumb on" src="assets/coast.jpg" fit="cover" on-click="js:go(0)" />
+      <image id="thumb1" class="thumb" src="assets/forest.jpg" fit="cover" on-click="js:go(1)" />
+      <image id="thumb2" class="thumb" src="assets/city.jpg" fit="cover" on-click="js:go(2)" />
+      <image id="thumb3" class="thumb" src="assets/dunes.jpg" fit="cover" on-click="js:go(3)" />
+      <image id="thumb4" class="thumb" src="assets/lake.jpg" fit="cover" on-click="js:go(4)" />
+    </view>
+  </view>
+</screen>

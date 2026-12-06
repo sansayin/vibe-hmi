@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="industry-instruments" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="gallery.js" />
+
+  <tag name="Demo/Flow"  addr="HR:100" type="f32" />
+  <tag name="Demo/Temp"  addr="HR:101" type="f32" />
+  <tag name="Demo/Level" addr="HR:102" type="f32" />
+  <tag name="Demo/Power" addr="HR:103" type="f32" unit="%" min="0" max="100" warn-hi="60" alarm-hi="80" />
+  <tag name="Demo/Hot"   addr="HR:104" type="f32" unit="%" min="0" max="100" warn-hi="70" alarm-hi="80" />
+  <tag name="Demo/Warm"  addr="HR:105" type="f32" unit="%" min="0" max="100" warn-hi="60" alarm-hi="90" />
+  <tag name="Demo/Cool"  addr="HR:106" type="f32" />
+  <tag name="Demo/Run"   addr="HR:110.0" type="bool" />
+  <tag name="Demo/Warn"  addr="HR:110.1" type="bool" />
+  <tag name="Demo/Alarm" addr="HR:110.2" type="bool" />
+  <tag name="Demo/Off"   addr="HR:110.3" type="bool" />
+  <tag name="Demo/Setpoint" addr="HR:112" type="f32" unit="C" min="20" max="45" default="28" warn-hi="35" alarm-hi="42" desc="Demo setpoint" />
+
+  <view class="header">
+    <view class="titles">
+      <text class="title">Instruments</text>
+      <text class="subtitle">Tank, thermometer, segmented volume, numeric entry, and alarms.</text>
+    </view>
+    <view class="nav">
+      <button class="nf" on-click="nav:index.hmi">&#xf015; Home</button>
+      <button class="nf" on-click="nav:images.hmi">&#xf03e; Images</button>
+      <button class="nf" on-click="nav:slides.hmi">&#xf24d; Slides</button>
+      <button class="nf" on-click="nav:widgets.hmi">&#xf1de; Styles</button>
+      <button class="nf" on-click="nav:gauges.hmi">&#xf0e4; Gauges</button>
+      <button class="nf" on-click="nav:indicators.hmi">&#xf0eb; Signals</button>
+      <button class="nf" on-click="nav:trends.hmi">&#xf201; Trends</button>
+      <button class="nf primary" on-click="nav:instruments.hmi">&#xf2c7; Instruments</button>
+      <button class="nf" on-click="nav:alert.hmi">&#xf071; Alert</button>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <view class="row" style="align-items: center; gap: 8px;">
+        <text class="nf">&#xf043;</text>
+        <text class="panel-title">Level</text>
+      </view>
+      <text class="caption">Drag writes the tag.</text>
+      <view class="row" style="align-items: flex-end; justify-content: space-around; flex: 1;">
+        <tank class="inst-tank" tag="Demo/Level" min="0" max="100" ticks="true" show-value="true" drag="true" />
+        <tank class="inst-tank-h" tag="Demo/Level" min="0" max="100" orientation="horizontal" drag="true" />
+      </view>
+      <view class="row">
+        <button class="grow" on-click="js:nudge('Demo/Level', -10)">-10</button>
+        <button class="grow primary" on-click="js:nudge('Demo/Level', 10)">+10</button>
+      </view>
+    </view>
+
+    <view class="panel skin-amber">
+      <view class="row" style="align-items: center; gap: 8px;">
+        <text class="nf">&#xf06d;</text>
+        <text class="panel-title">Temperature</text>
+      </view>
+      <text class="caption">Thermometer</text>
+      <view class="row" style="align-items: flex-end; justify-content: space-around; flex: 1;">
+        <thermo class="inst-thermo" tag="Demo/Temp" min="0" max="100" show-value="true" drag="true" />
+        <thermo class="inst-thermo-h" tag="Demo/Temp" min="0" max="100" orientation="horizontal" show-value="true" drag="true" />
+      </view>
+      <view class="row">
+        <button class="grow" on-click="js:nudge('Demo/Temp', -5)">-5</button>
+        <button class="grow primary" on-click="js:nudge('Demo/Temp', 5)">+5</button>
+      </view>
+    </view>
+
+    <view class="panel skin-mint">
+      <view class="row" style="align-items: center; gap: 8px;">
+        <text class="nf">&#xf00a;</text>
+        <text class="panel-title">Volume</text>
+      </view>
+      <text class="caption">Segmented volume</text>
+      <segments class="inst-segments" tag="Demo/Flow" min="0" max="100" segments="10" drag="true" />
+      <segments class="inst-segments" tag="Demo/Flow" min="0" max="100" segments="20" drag="true" />
+      <view class="row" style="justify-content: center; flex: 1; align-items: flex-end;">
+        <segments class="inst-segments-v" tag="Demo/Flow" min="0" max="100" segments="12" orientation="vertical" drag="true" />
+      </view>
+      <view class="row">
+        <button class="grow" on-click="js:nudge('Demo/Flow', -8)">-8</button>
+        <button class="grow primary" on-click="js:nudge('Demo/Flow', 8)">+8</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="cols">
+    <view class="panel">
+      <text class="panel-title">Zones and setpoint</text>
+      <text class="caption">Power. Warn 60, alarm 80, setpoint 70.</text>
+      <bar class="hbar" tag="Demo/Power" min="0" max="100" zones="true" warn-hi="60" alarm-hi="80" setpoint="70" ticks="true" show-value="true" drag="true" />
+      <segments class="inst-segments" tag="Demo/Power" min="0" max="100" segments="10" zones="true" warn-hi="60" alarm-hi="80" setpoint="70" drag="true" />
+      <view class="row">
+        <button class="grow" on-click="js:nudge('Demo/Power', -10)">-10</button>
+        <button class="grow primary" on-click="js:nudge('Demo/Power', 10)">+10</button>
+      </view>
+    </view>
+
+    <view class="panel skin-violet">
+      <text class="panel-title">Plain bar</text>
+      <text class="caption">Plain bar on the same tags.</text>
+      <text class="caption">Level</text>
+      <bar class="hbar" tag="Demo/Level" min="0" max="100" />
+      <text class="caption">Temperature</text>
+      <bar class="hbar" tag="Demo/Temp" min="0" max="100" />
+      <text class="caption">Flow</text>
+      <bar class="hbar" tag="Demo/Flow" min="0" max="100" />
+      <text class="caption">Power</text>
+      <bar class="hbar" tag="Demo/Power" min="0" max="100" />
+    </view>
+
+    <view class="panel skin-amber" style="justify-content: flex-start;">
+      <text class="panel-title">Numeric entry</text>
+      <text class="caption">Click to edit. Clamps 20 to 45, step 0.1.</text>
+      <entry tag="Demo/Setpoint" min="20" max="45" step="0.1" format="%.1f" unit="&#176;C" style="width: 100%;" />
+    </view>
+
+    <view class="panel skin-alarm">
+      <text class="panel-title">Alarms</text>
+      <text class="caption">Catalog warn and alarm. Click a row to ack.</text>
+      <alarms style="width: 100%; flex: 1;" />
+    </view>
+  </view>
+</screen>

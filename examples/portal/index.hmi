@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="portal-home" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <tags src="tags.hmi" />
+  <script src="portal.js" />
+
+  <include src="navbar.hmi"
+           subtitle="Real-time Telemetry &amp; Control"
+           nav-home="nav-btn active"
+           nav-devices="nav-btn"
+           nav-settings="nav-btn" />
+
+  <view class="page">
+    <view class="page-head">
+      <view style="flex-direction: column; gap: 2px;">
+        <text class="page-title">System Overview</text>
+        <text class="page-desc">Live cluster health, request throughput, and active alerts</text>
+      </view>
+      <view class="btn-row">
+        <text id="status-banner" class="status-banner">All systems nominal</text>
+        <button class="btn-secondary" on-click="js:refreshNow()">Refresh</button>
+        <button class="btn-primary" on-click="js:runDiagnostics()">Run Diagnostics</button>
+      </view>
+    </view>
+
+    <view class="kpi-row">
+      <view class="kpi-card">
+        <text class="kpi-label">ACTIVE NODES</text>
+        <value tag="Portal/NodesOnline" format="%.0f" unit="/ 3" class="kpi-val" />
+        <text class="kpi-sub">Edge cluster online</text>
+      </view>
+      <view class="kpi-card">
+        <text class="kpi-label">CPU UTILIZATION</text>
+        <value tag="Portal/CpuPct" format="%.1f" unit="%" class="kpi-val" />
+        <text class="kpi-sub">4-core ARM / x86 host</text>
+      </view>
+      <view class="kpi-card">
+        <text class="kpi-label">THROUGHPUT</text>
+        <value tag="Portal/Throughput" format="%.0f" unit="req/s" class="kpi-val" />
+        <text class="kpi-sub">API + Telemetry ingest</text>
+      </view>
+      <view class="kpi-card">
+        <text class="kpi-label">P95 LATENCY</text>
+        <value tag="Portal/LatencyMs" format="%.1f" unit="ms" class="kpi-val" />
+        <text class="kpi-sub">Rack temp: {{Portal/RackTemp}} C</text>
+      </view>
+    </view>
+
+    <view class="content-row">
+      <view class="card card-main">
+        <view class="page-head">
+          <view style="flex-direction: column; gap: 2px;">
+            <text class="card-title">Live Request Throughput</text>
+            <text class="card-sub">Streaming samples with 750 req/s target reference</text>
+          </view>
+          <value tag="Portal/Throughput" format="%.0f" unit="req/s" style="width: 110px; height: 24px; font-weight: bold; text-align: right;" />
+        </view>
+        <trend class="trend-box" tag="Portal/Throughput" min="200" max="1100" setpoint="750" samples="24" />
+
+        <text class="card-title">Host Resource Utilization</text>
+        <view class="meter-list">
+          <view class="meter-row">
+            <text class="meter-name">CPU Load</text>
+            <bar class="meter-bar" tag="Portal/CpuPct" min="0" max="100" warn-hi="75" alarm-hi="90" />
+            <value class="meter-val" tag="Portal/CpuPct" format="%.1f" unit="%" />
+          </view>
+          <view class="meter-row">
+            <text class="meter-name">Memory</text>
+            <bar class="meter-bar" tag="Portal/MemPct" min="0" max="100" warn-hi="80" alarm-hi="92" />
+            <value class="meter-val" tag="Portal/MemPct" format="%.1f" unit="%" />
+          </view>
+          <view class="meter-row">
+            <text class="meter-name">Storage</text>
+            <bar class="meter-bar" tag="Portal/DiskPct" min="0" max="100" warn-hi="85" alarm-hi="95" />
+            <value class="meter-val" tag="Portal/DiskPct" format="%.1f" unit="%" />
+          </view>
+        </view>
+      </view>
+
+      <view class="card card-side">
+        <text class="card-title">Active Alerts</text>
+        <text class="card-sub">Tap any row to acknowledge</text>
+        <alarms class="portal-alarms" />
+
+        <text class="card-title">Quick Navigation</text>
+        <view class="btn-row">
+          <button class="btn-secondary" style="flex: 1;" on-click="nav:devices.hmi">Manage Devices</button>
+          <button class="btn-secondary" style="flex: 1;" on-click="nav:settings.hmi">Settings</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</screen>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tags>
+  <tag name="CDU/Flow_LPM"       addr="HR:0"     type="i16"  scale="0.1"  offset="0" unit="L/min" min="0" max="400" alarm-lo="50" warn-lo="100" desc="Coolant flow" />
+  <tag name="CDU/T_Supply"       addr="HR:1"     type="i16"  scale="0.1"  offset="0" unit="C" min="0" max="80" warn-hi="35" alarm-hi="42" desc="Supply temperature" />
+  <tag name="CDU/T_Supply2"      addr="HR:2"     type="i16"  scale="0.1"  offset="0" unit="C" min="0" max="80" warn-hi="35" alarm-hi="42" desc="Supply temperature 2" />
+  <tag name="CDU/T_Return"       addr="HR:3"     type="i16"  scale="0.1"  offset="0" unit="C" min="0" max="80" warn-hi="45" alarm-hi="52" desc="Return temperature" />
+  <tag name="CDU/P_Outlet1"      addr="HR:5"     type="i16"  scale="0.01" offset="0" />
+  <tag name="CDU/DeltaP_bar"     addr="HR:18"    type="i16"  scale="0.01" offset="0" />
+  <tag name="CDU/TankLevel_mm"   addr="HR:19"    type="i16"  scale="0.1"  offset="0" />
+  <tag name="CDU/Valve_Bypass"   addr="HR:22"    type="i16"  scale="0.1"  offset="0" />
+  <tag name="CDU/Valve_Primary"  addr="HR:41"    type="i16"  scale="0.1"  offset="0" />
+  <tag name="CDU/P01/Freq_Hz"    addr="HR:47"    type="i16"  scale="0.1"  offset="0" />
+  <tag name="CDU/P02/Freq_Hz"    addr="HR:48"    type="i16"  scale="0.1"  offset="0" />
+  <tag name="CDU/P03/Freq_Hz"    addr="HR:49"    type="i16"  scale="0.1"  offset="0" />
+  <tag name="CDU/P01/Run"        addr="HR:70.8"  type="bool" />
+  <tag name="CDU/P02/Run"        addr="HR:70.9"  type="bool" />
+  <tag name="CDU/P03/Run"        addr="HR:70.10" type="bool" />
+  <tag name="CDU/Sys/Auto"       addr="HR:71.8"  type="bool" />
+  <tag name="CDU/Sys/Running"    addr="HR:71.11" type="bool" />
+  <tag name="CDU/Sys/Heartbeat"  addr="HR:72.7"  type="bool" />
+  <tag name="CDU/Alarm/Leak"     addr="HR:73.7"  type="bool" />
+  <tag name="CDU/Cmd/Start"      addr="HR:85.8"  type="bool" />
+  <tag name="CDU/Cmd/Stop"       addr="HR:85.9"  type="bool" />
+  <tag name="CDU/SP/DeltaP_bar"  addr="HR:87"    type="i16"  scale="0.01" offset="0" unit="Bar" min="0" max="5" default="2" desc="Differential pressure setpoint" />
+  <tag name="CDU/SP/Flow_LPM"    addr="HR:88"    type="i16"  scale="0.1"  offset="0" unit="L/min" min="0" max="400" default="280" desc="Flow setpoint" />
+  <tag name="CDU/SP/Temp_C"      addr="HR:89"    type="i16"  scale="0.1"  offset="0" unit="C" min="20" max="45" default="28" warn-hi="35" alarm-hi="42" desc="Supply temperature setpoint" />
+</tags>

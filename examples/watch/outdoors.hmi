@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="watch-outdoors" width="480" height="480" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="watch.js" />
+
+  <tag name="Watch/Temp" addr="HR:6" type="f32" />
+
+  <view id="stage" class="stage" face="outdoors" on-swipe-end="js:turn(event)">
+    <view class="face">
+      <text class="kicker">OUTSIDE</text>
+      <view class="weather">
+        <thermo class="thermo" tag="Watch/Temp" min="-5" max="40" />
+        <view class="stat">
+          <view class="temp-row">
+            <value tag="Watch/Temp" format="%.0f" class="temp" />
+            <text class="degree">&#176;</text>
+          </view>
+          <text class="condition">Clear</text>
+        </view>
+      </view>
+      <text class="range">HI 22&#176;    LO 11&#176;</text>
+
+      <view class="dots">
+        <view class="dot" />
+        <view class="dot" />
+        <view class="dot" />
+        <view class="dot on" />
+        <view class="dot" />
+      </view>
+
+      <button class="edge edge-left" on-click="nav:move.hmi"> </button>
+      <button class="edge edge-right" on-click="nav:heart.hmi"> </button>
+    </view>
+  </view>
+</screen>

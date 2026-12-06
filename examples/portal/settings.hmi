@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="portal-settings" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <tags src="tags.hmi" />
+  <script src="portal.js" />
+
+  <include src="navbar.hmi"
+           subtitle="Portal &amp; Engine Configuration"
+           nav-home="nav-btn"
+           nav-devices="nav-btn"
+           nav-settings="nav-btn active" />
+
+  <view class="page">
+    <view class="page-head">
+      <view style="flex-direction: column; gap: 2px;">
+        <text class="page-title">Portal Settings</text>
+        <text class="page-desc">Configure acquisition cadence, alert thresholds, and operating mode</text>
+      </view>
+      <view class="btn-row">
+        <text id="status-banner" class="status-banner">Changes apply immediately</text>
+        <button class="btn-primary" on-click="js:saveSettings()">Save Settings</button>
+      </view>
+    </view>
+
+    <view class="content-row">
+      <view class="card" style="flex: 1;">
+        <text class="card-title">Acquisition &amp; Thresholds</text>
+        <text class="card-sub">Tap any numeric box to edit with the on-screen keypad</text>
+
+        <view class="form-row">
+          <view class="form-label-col">
+            <text class="form-label">Poll Interval</text>
+            <text class="form-hint">Range: 50 – 5000 ms</text>
+          </view>
+          <entry tag="Portal/Cfg/PollMs" format="%.0f" unit="ms" min="50" max="5000" step="50" />
+        </view>
+
+        <view class="form-row">
+          <view class="form-label-col">
+            <text class="form-label">Thermal Alert Threshold</text>
+            <text class="form-hint">Triggers rack warning above this limit</text>
+          </view>
+          <entry tag="Portal/Cfg/AlertTemp" format="%.1f" unit="C" min="30" max="85" step="0.5" />
+        </view>
+
+        <view class="form-row">
+          <view class="form-label-col">
+            <text class="form-label">Max Reconnect Retries</text>
+            <text class="form-hint">Per link fault cycle (1 – 10)</text>
+          </view>
+          <entry tag="Portal/Cfg/MaxRetries" format="%.0f" min="1" max="10" step="1" />
+        </view>
+
+        <view class="form-row">
+          <view class="form-label-col">
+            <text class="form-label">Panel Backlight</text>
+            <text class="form-hint">Drag slider to adjust brightness</text>
+          </view>
+          <bar class="slider-bar" tag="Portal/Cfg/Brightness" min="10" max="100" step="5" drag="true" show-value="true" format="%.0f" />
+        </view>
+      </view>
+
+      <view class="card" style="flex: 1;">
+        <text class="card-title">System &amp; Notifications</text>
+        <text class="card-sub">Mode selection, logging verbosity, and feature toggles</text>
+
+        <view class="form-row">
+          <view class="form-label-col">
+            <text class="form-label">Log Level</text>
+            <text class="form-hint">Controls runtime diagnostic detail</text>
+          </view>
+          <select tag="Portal/Cfg/LogLevel">
+            <option value="0">Error Only</option>
+            <option value="1">Info (Default)</option>
+            <option value="2">Debug Verbose</option>
+          </select>
+        </view>
+
+        <view class="form-row">
+          <view class="form-label-col">
+            <text class="form-label">Operation Mode</text>
+            <text class="form-hint">Select active scheduling profile</text>
+          </view>
+          <view class="radio-row">
+            <radio tag="Portal/Cfg/OpMode" value="0">Auto</radio>
+            <radio tag="Portal/Cfg/OpMode" value="1">Manual</radio>
+            <radio tag="Portal/Cfg/OpMode" value="2">Service</radio>
+          </view>
+        </view>
+
+        <view class="form-row">
+          <view class="form-label-col">
+            <text class="form-label">Enable Telemetry Push</text>
+            <text class="form-hint">Stream live metrics to dashboard</text>
+          </view>
+          <toggle tag="Portal/Cfg/Telemetry" />
+        </view>
+
+        <view class="form-row">
+          <view class="form-label-col">
+            <text class="form-label">Maintenance Mode</text>
+            <text class="form-hint">Suppress non-critical notifications</text>
+          </view>
+          <toggle tag="Portal/Cfg/Maint" />
+        </view>
+
+        <view class="form-row">
+          <view class="form-label-col">
+            <text class="form-label">Alert Notifications</text>
+            <text class="form-hint">Emit alarm banners on threshold crossing</text>
+          </view>
+          <toggle tag="Portal/Cfg/Alerts" />
+        </view>
+      </view>
+    </view>
+  </view>
+</screen>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="watch-analog" width="480" height="480" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+  <script src="watch.js" />
+
+  <view id="stage" class="stage" face="analog" on-swipe-end="js:turn(event)">
+    <view class="crown" />
+    <view class="crown-btn" />
+    <view class="face face-analog">
+      <clock id="dial" class="analog-dial" label="CHRONO" show-date="true" show-digital="true" />
+
+      <view class="dots">
+        <view class="dot" />
+        <view class="dot on" />
+        <view class="dot" />
+        <view class="dot" />
+        <view class="dot" />
+      </view>
+
+      <button class="edge edge-left" on-click="nav:clock.hmi"> </button>
+      <button class="edge edge-right" on-click="nav:move.hmi"> </button>
+    </view>
+  </view>
+</screen>
