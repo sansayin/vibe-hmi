@@ -1,0 +1,24 @@
+{
+  "entry": "overview.hmi",
+  "files": [
+    "cdu_logic.js",
+    "header.hmi",
+    "overview.hmi",
+    "pid.hmi",
+    "pumps.hmi",
+    "tags.hmi",
+    "theme.css",
+    "symbols/hp_buffer_tank.sym",
+    "symbols/hp_centrifugal_pump.sym",
+    "symbols/hp_control_valve.sym",
+    "symbols/hp_heat_exchanger.sym",
+    "symbols/hp_rack_manifold.sym"
+  ],
+  "fonts": [
+    "DejaVuSans.ttf",
+    "DejaVuSans-Bold.ttf"
+  ],
+  "hmiBase": "/hmi",
+  "fontBase": "/fonts",
+  "wsUrl": "/ws/tags"
+}

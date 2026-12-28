@@ -25,6 +25,11 @@
   --btn-hover: #46505c;
   --btn-active: #222830;
   --shadow: rgba(0, 0, 0, 0.45);
+  --surface-color: #242b33;
+  --surface-recessed: #14181c;
+  --surface-border: #3d4652;
+  --accent-color: #38bdf8;
+  --muted-color: #8b939c;
 }
 
 screen[theme="light"] {
@@ -54,6 +59,11 @@ screen[theme="light"] {
   --btn-hover: #c8c2b4;
   --btn-active: #b7b1a4;
   --shadow: rgba(28, 33, 40, 0.12);
+  --surface-color: #efeae0;
+  --surface-recessed: #e2dccf;
+  --surface-border: #b7b1a4;
+  --accent-color: #0284c7;
+  --muted-color: #5c564c;
 }
 
 screen {
@@ -297,6 +307,11 @@ screen {
   gap: 10px;
 }
 
+.equip-mark {
+  width: 40px;
+  height: 40px;
+}
+
 .pump-row-right {
   flex-direction: row;
   align-items: center;
@@ -398,4 +413,60 @@ gauge:qual-stale,
 bar:qual-stale {
   border: 1px solid var(--warn-color);
   border-radius: 2px;
+}
+
+.pid-stage {
+  position: relative;
+  height: 564px;
+  padding: 0px;
+  overflow: hidden;
+}
+
+.pid-zone-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+.pid-callout {
+  flex-direction: column;
+  background-color: var(--surface-recessed);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 4px 9px;
+  gap: 2px;
+}
+
+.pid-tag-id {
+  font-size: 9px;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+.pid-tag-sub {
+  font-size: 11px;
+  color: var(--text);
+}
+
+.pid-val {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--readout);
+}
+
+.pid-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.pid-footer {
+  flex-direction: row;
+  gap: 10px;
+  height: 98px;
+}
+
+.pid-setpoint-bar {
+  width: 390px;
+  justify-content: space-between;
+  gap: 6px;
 }

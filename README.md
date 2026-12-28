@@ -4,11 +4,12 @@
 
 ### Vibe-code industrial HMIs, edge portals, and live telemetry dashboards in XML, CSS Flexbox, and QuickJS.
 
-*One **2.1 MB** native Skia binary. Zero browser bloat. Built for humans and AI coding agents.*
+*One native Skia binary plus headless backend and WebAssembly browser runtime. Zero browser bloat. Built for humans and AI coding agents.*
 
 <p>
-  <img src="https://img.shields.io/badge/binary-2.8%20MB%20(UPX)-6366f1?style=for-the-badge" alt="2.8 MB Binary" />
+  <img src="https://img.shields.io/badge/binary-native%20Linux-6366f1?style=for-the-badge" alt="Native Linux Binary" />
   <img src="https://img.shields.io/badge/renderer-Skia%20CPU%20%2B%20OpenGL%20ES-38bdf8?style=for-the-badge" alt="Skia CPU + OpenGL ES" />
+  <img src="https://img.shields.io/badge/WASM-WebGL2%20%2B%20Canvas%202D%20fallback-a855f7?style=for-the-badge" alt="Browser WebAssembly WASM" />
   <img src="https://img.shields.io/badge/script-QuickJS-f59e0b?style=for-the-badge" alt="QuickJS" />
   <img src="https://img.shields.io/badge/AI%20Ready-SKILL.md%20%2B%20LLMS.txt-10b981?style=for-the-badge" alt="AI Ready" />
   <img src="https://img.shields.io/badge/platform-Linux%20x86__64-0ea5e9?style=for-the-badge" alt="Linux x86_64" />
@@ -18,7 +19,7 @@
 
 <img src="screenshots/portal_dashboard.png" alt="Vibe-HMI Edge Portal Dashboard" width="95%" />
 
-<p><sub><b>Edge Portal Dashboard</b> — rendered natively by <code>bin/hhc_ui_player</code> (2.1 MB) with live trend chart, KPI cards, resource meters, and alarms.</sub></p>
+<p><sub><b>Edge Portal Dashboard</b> — rendered natively by <code>bin/hhc_ui_player</code> with live trend chart, KPI cards, resource meters, and alarms.</sub></p>
 
 </div>
 
@@ -26,11 +27,11 @@
 
 ## ✨ Why Vibe-HMI?
 
-Traditional HMI stacks force you to choose between rigid proprietary desktop tools or 200 MB+ Electron/Chromium wrappers. **Vibe-HMI** (powered by the HHC engine) packs a full vector UI runtime, QuickJS, LMDB, and an industrial tag engine into **2.1 MB**:
+Traditional HMI stacks force you to choose between rigid proprietary desktop tools or 200 MB+ Electron/Chromium wrappers. **Vibe-HMI** (powered by the HHC engine) packs a full vector UI runtime, QuickJS, LMDB, and an industrial tag engine into one lightweight native binary:
 
 | | **Vibe-HMI** | Electron / Chromium HMI | Traditional SCADA Studio |
 | :--- | :---: | :---: | :---: |
-| **Runtime Footprint** | **~2.8 MB** native binary | 150–300 MB | 500 MB+ |
+| **Runtime Footprint** | **~3.5 MB** native binary (UPX) | 150–300 MB | 500 MB+ |
 | **Rendering Backends** | **Skia CPU + OpenGL ES 2.0/3.x (Ganesh)** | Chromium GPU | DirectX / GDI |
 | **Authoring Format** | Clean **XML + CSS + JS** | HTML + bundler + node_modules | Proprietary binary blobs |
 | **AI Coding Agent Loop** | Built-in `SKILL.md` + `--check` + `--png` | Requires headless Chrome | Not AI-friendly |
@@ -147,6 +148,79 @@ Every screen is plain XML + CSS — trivial for both humans and LLMs to read, di
 ./examples/watch/run.sh gpu
 ```
 
+### Runtime Requirements & Setup (Linux)
+
+The release binaries are native Linux x86_64 executables and use the standard system libraries provided by the host (they are not bundled):
+
+- `libSDL2-2.0.so.0`, `libEGL.so.1`, `libGLESv2.so.2`
+- `libfreetype.so.6`, `libfontconfig.so.1`, `libpng16.so.16`, `libz.so.1`
+- Standard C/C++ runtime (`libstdc++.so.6`, `libgcc_s.so.1`, `libc.so.6`, `libm.so.6`)
+
+On Ubuntu/Debian:
+
+```bash
+sudo apt-get install -y libsdl2-2.0-0 libegl1 libgles2 libfreetype6 \
+  libfontconfig1 libpng16-16 zlib1g
+```
+
+`--gpu` / `--gles` additionally uses the host OpenGL ES / EGL driver. CPU rendering (`--headless --png`) and `hhc_backend` need only the base runtime libraries above. Fonts are bundled in `fonts/` and all examples run offline via their `run.sh` scripts (no build tools or source tree required). The browser WebAssembly demos need only a modern browser and Python 3 (`scripts/serve_web_demo.py`) — no native binaries or Linux GUI libraries are required. To combine WASM with a live tag WebSocket server, use `bin/hhc_ui_player --web-root ./dist/web` or `bin/hhc_backend` behind nginx/Caddy (see the WASM section below).
+
+Verify the extracted package:
+
+```bash
+./bin/hhc_ui_player --font-dir ./fonts --offline --check examples/portal/index.hmi
+./bin/hhc_ui_player --font-dir ./fonts --offline --headless --wait-ms 300 \
+  --png /tmp/hhc_check.png examples/portal/index.hmi
+```
+
+### Browser WebAssembly (WASM) HMI
+
+<p align="center">
+  <img src="screenshots/wasm.png" alt="HHC WebAssembly Browser HMI" width="95%" /><br />
+  <sub><b>Browser WebAssembly (WASM) HMI</b> — the same Skia + Flexbox + QuickJS engine running in a browser from <code>dist/web/hhc_web.wasm</code> with live WebSocket tags.</sub>
+</p>
+
+The exact same HHC UI engine (Skia 146 + Flexbox layout + SVG symbols + QuickJS-ng + TagEngine client) also runs in any modern browser from the bundled `dist/web/` WebAssembly runtime:
+
+- `dist/web/hhc_web.wasm` (~5.2 MB) + `hhc_web.wasm.gz` (~2.0 MB pre-compressed)
+- `dist/web/hhc_web.js` (Emscripten ES module glue) + `hhc_web_shell.js` (MEMFS/WebSocket bridge)
+- `dist/web/index.html` (viewport shell, loading HUD, theme/zoom controls)
+
+WASM rendering uses **WebGL2 Ganesh with automatic Canvas 2D fallback** (`?renderer=webgl|cpu`), streams live tags over `/ws/tags`, and supports touch, `#screen.hmi` routing, `?kiosk=1`, `?offline=1`, `?token=<secret>`, `?dpr=` and `?fps=`.
+
+**A. Offline browser demo — no native binary or system libraries needed** (only Python 3 and a browser):
+
+```bash
+python3 scripts/serve_web_demo.py --port 8080 \
+  --web-root ./dist/web --hmi-dir ./examples/cdu_hmi --font-dir ./fonts \
+  --entry overview.hmi
+# Open http://localhost:8080/
+```
+
+**B. Single-binary LAN Web HMI — `hhc_ui_player` serves both WASM and WebSocket tags:**
+
+```bash
+./bin/hhc_ui_player --font-dir ./fonts --headless --offline \
+  --http-port 8080 --web-root ./dist/web \
+  examples/cdu_hmi/overview.hmi
+# Open http://localhost:8080/ (use --web-token SECRET to require ?token=SECRET)
+```
+
+**C. Production HTTPS/WSS — decoupled `hhc_backend` + nginx/Caddy:**
+
+```bash
+# Backend: TagEngine + PLC/HTTP/WS API on loopback (no Skia/SDL/QuickJS)
+./bin/hhc_backend --bind 127.0.0.1 --http-port 9100 --offline \
+  --cache-dir none examples/cdu_hmi/tags.hmi
+
+# Static browser bundle + HMI + fonts served by deploy/nginx.conf or deploy/Caddyfile
+# Generate/update the static manifest for your HMI project:
+python3 scripts/generate_manifest.py --hmi-dir examples/cdu_hmi --font-dir fonts \
+  --entry overview.hmi --ws-url /ws/tags --out dist/web/manifest.json
+```
+
+Use `deploy/nginx.conf` or `deploy/Caddyfile` for TLS 1.2/1.3, `application/wasm` MIME type, `.wasm.gz` pre-compression, WebSocket upgrade, and `/hmi/hhc-tags*` blocking. See `docs/DEVELOPER_MANUAL.md` for the full deployment topologies and WebSocket protocol.
+
 ### Lint & Headless PNG Rendering (CI / AI Self-Verification)
 
 ```bash
@@ -195,9 +269,14 @@ Drop this repository directly into **Antigravity**, **Claude Code**, **Codex**, 
 ## 📦 Package Layout
 
 ```text
-├── bin/hhc_ui_player                  # Standalone Skia (CPU + OpenGL ES) + SDL2 + EGL Headless runtime
+├── bin/hhc_ui_player                  # Native Skia (CPU + OpenGL ES) + SDL2 + EGL headless runtime
+├── bin/hhc_backend                    # Pure headless TagEngine + PLC/HTTP/WS backend daemon
+├── dist/web/                          # Browser WebAssembly runtime (hhc_web.wasm/.js + shell + index.html)
+├── deploy/                            # Production nginx.conf and Caddyfile HTTPS/WSS templates
 ├── fonts/                             # Bundled UI & icon fonts
 ├── examples/                          # 7 runnable apps (ev_dash, portal, gallery, watch, industry, cdu_hmi, frame)
+├── scripts/                           # Helper scripts (manifest generator, local web demo server)
+├── docs/                              # Developer manual and authoring guide
 ├── screenshots/                       # Rendered showcase screenshots
 ├── skills/hhc-hmi/SKILL.md            # Drop-in AI Agent Skill
 ├── skills/hhc-hmi/references/         # Authoritative widget, CSS, QuickJS & connector reference
@@ -205,3 +284,5 @@ Drop this repository directly into **Antigravity**, **Claude Code**, **Codex**, 
 ├── AGENTS.md                          # AI coding agent workflow & verification rules
 └── MANIFEST.json                      # Machine-readable package manifest
 ```
+
+The binaries link against standard Linux desktop libraries provided by the host (SDL2, EGL/GLES, FreeType, Fontconfig, libpng, etc.).

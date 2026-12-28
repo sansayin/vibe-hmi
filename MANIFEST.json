@@ -1,12 +1,23 @@
 {
   "name": "hhc",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "os": "linux",
   "arch": "x86_64",
   "binary": {
     "path": "bin/hhc_ui_player",
-    "bytes": 2924176,
-    "sha256": "e0c4193bb53142c727d5f214ce61e3a490ab6e3066ef086a926585c70270dc3f"
+    "bytes": 3498360,
+    "sha256": "b33b91491210d1f7d2feca8d1d1221526e872be82edf2bc870a8718b559fb88e"
+  },
+  "backend": {
+    "path": "bin/hhc_backend",
+    "bytes": 212164,
+    "sha256": "8b246a894d7bf08435f174d89c4c57d5b6c10820aef2bf023410dbf5837d320c"
+  },
+  "web": {
+    "available": true,
+    "dir": "dist/web",
+    "entry": "dist/web/index.html",
+    "wasm": "dist/web/hhc_web.wasm"
   },
   "ai": {
     "llms_txt": "LLMS.txt",

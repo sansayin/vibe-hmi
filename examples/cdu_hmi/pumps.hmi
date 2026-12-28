@@ -6,7 +6,7 @@
 
   <script src="cdu_logic.js" />
 
-  <include src="header.hmi" title="CDU Pumps" overview-class="" pumps-class="primary" />
+  <include src="header.hmi" title="CDU Pumps" overview-class="" pumps-class="primary" pid-class="" />
 
   <alarms style="width: 100%; height: 72px;" />
 
@@ -14,7 +14,10 @@
     <view class="card pump-detail-card">
       <view class="card-header">
         <view class="header-left">
-          <led tag="CDU/P01/Run" />
+          <equip class="equip-mark" kind="pump" prefix="CDU/P01">
+            <role name="run" tag="Run" />
+            <role name="speed" tag="Freq_Hz" />
+          </equip>
           <text class="card-title">P01 MAIN PUMP</text>
         </view>
         <text class="subtitle">HR:70.8</text>
@@ -32,7 +35,10 @@
     <view class="card pump-detail-card">
       <view class="card-header">
         <view class="header-left">
-          <led tag="CDU/P02/Run" />
+          <equip class="equip-mark" kind="pump" prefix="CDU/P02">
+            <role name="run" tag="Run" />
+            <role name="speed" tag="Freq_Hz" />
+          </equip>
           <text class="card-title">P02 MAIN PUMP</text>
         </view>
         <text class="subtitle">HR:70.9</text>
@@ -50,7 +56,10 @@
     <view class="card pump-detail-card">
       <view class="card-header">
         <view class="header-left">
-          <led tag="CDU/P03/Run" />
+          <equip class="equip-mark" kind="pump" prefix="CDU/P03">
+            <role name="run" tag="Run" />
+            <role name="speed" tag="Freq_Hz" />
+          </equip>
           <text class="card-title">P03 MAIN PUMP</text>
         </view>
         <text class="subtitle">HR:70.10</text>

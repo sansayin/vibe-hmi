@@ -26,6 +26,8 @@
     <view class="header-actions">
       <button class="{overview-class}" on-click="nav:overview.hmi">Overview</button>
       <button class="{pumps-class}" on-click="nav:pumps.hmi">Pumps</button>
+      <button class="{pid-class}" on-click="nav:pid.hmi">P&amp;ID</button>
+      <button id="sim-btn" on-click="js:toggleSim()">Sim: OFF</button>
       <button on-click="theme:toggle">Theme</button>
       <button class="compact" on-click="zoom:out">-</button>
       <button class="compact" on-click="zoom:reset">100%</button>

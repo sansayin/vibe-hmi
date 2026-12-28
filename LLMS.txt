@@ -8,8 +8,10 @@
 - [skills/hhc-hmi/references/REFERENCE.md](skills/hhc-hmi/references/REFERENCE.md): Exact widgets, attributes, CSS properties/tokens, Modbus address syntax, QuickJS API, and CLI flags.
 - [MANIFEST.json](MANIFEST.json): Machine-readable inventory of binary, examples, widgets, and connectors.
 
-## Runtime Binary
-- `bin/hhc_ui_player`: Standalone Linux executable (Skia CPU + OpenGL ES 2.0/3.x Ganesh GPU backend, SDL2 window + EGL/CPU headless PNG renderer + `--check` linter).
+## Runtime Binaries
+- `bin/hhc_ui_player`: Native Linux HMI player (Skia CPU + OpenGL ES 2.0/3.x Ganesh GPU backend, SDL2 window + EGL/CPU headless PNG renderer + `--check` linter + `--web-root` LAN HTTP/WS server).
+- `bin/hhc_backend`: Pure headless SCADA/tag backend daemon (TagEngine + Modbus/HTTP REST/Prometheus/WebSocket/MQTT + LMDB; zero Skia/SDL/QuickJS).
+- `dist/web/`: Browser WebAssembly runtime (`hhc_web.wasm`, `hhc_web.js`, `hhc_web_shell.js`, `index.html`) for `hhc_ui_player --web-root` or nginx/Caddy (`deploy/`).
 - Pass `--gpu` (or `--gles`) for OpenGL ES hardware acceleration + 60fps `AnimManager` (`--no-anim`, `--anim-speed <F>`).
 - Always pass `--font-dir ./fonts` when invoking directly outside an example `run.sh`.
 

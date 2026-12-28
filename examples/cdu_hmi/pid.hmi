@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="pid" width="1280" height="800" theme="dark">
+  <link rel="stylesheet" href="theme.css" />
+
+  <tags src="tags.hmi" />
+
+  <script src="cdu_logic.js" />
+
+  <include src="header.hmi" title="CDU Process P&amp;ID" overview-class="" pumps-class="" pid-class="primary" />
+
+  <view class="card pid-stage">
+    <!-- Zone labels -->
+    <text class="pid-zone-title" style="position: absolute; left: 16px; top: 10px;">PRIMARY FACILITY CHW</text>
+    <text class="pid-zone-title" style="position: absolute; left: 454px; top: 10px;">SECONDARY CDU SKID (CLOSED LOOP)</text>
+    <text class="pid-zone-title" style="position: absolute; left: 966px; top: 10px;">IT RACK COOLING LOAD</text>
+
+    <!-- ============ PIPING LAYER (ANIMATED FLOW) ============ -->
+
+    <!-- Facility CHW Supply IN -> V304 -> HX-01 -->
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="22,340 100,340" width="10" radius="10"
+          tag="CDU/Valve_Primary" max="100" fluid-color="#38bdf8" />
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="178,340 290,340 290,278" width="10" radius="12"
+          tag="CDU/Valve_Primary" max="100" fluid-color="#38bdf8" />
+
+    <!-- Facility CHW Return OUT from HX-01 -->
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="290,196 290,94 22,94" width="10" radius="12"
+          tag="CDU/Valve_Primary" max="100" fluid-color="#fb923c" />
+
+    <!-- Secondary Chilled Supply: HX-01 -> Rack Manifold -->
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="362,196 362,126 896,126 896,268 986,268" width="11" radius="14"
+          tag="CDU/Flow_LPM" active-tag="CDU/Sys/Running" max="400" fluid-color="#38bdf8" />
+
+    <!-- Secondary Warm Return: Rack Manifold -> Buffer Tank LT-11 -->
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="1124,226 1124,62 514,62 514,166" width="11" radius="14"
+          tag="CDU/Flow_LPM" active-tag="CDU/Sys/Running" max="400" fluid-color="#f97316" />
+
+    <!-- Tank LT-11 Bottom -> Pump Suction Header (P01, P02, P03) -->
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="514,274 514,344 468,344 468,442 496,442" width="10" radius="10"
+          tag="CDU/P01/Freq_Hz" active-tag="CDU/P01/Run" max="50" fluid-color="#f59e0b" />
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="514,344 610,344 610,442 636,442" width="10" radius="10"
+          tag="CDU/P02/Freq_Hz" active-tag="CDU/P02/Run" max="50" fluid-color="#f59e0b" />
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="610,344 750,344 750,442 776,442" width="10" radius="10"
+          tag="CDU/P03/Freq_Hz" active-tag="CDU/P03/Run" max="50" fluid-color="#f59e0b" />
+
+    <!-- Pump Discharge Branches -> Main Discharge Header -> HX-01 -->
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="544,408 544,314 362,314 362,278" width="10" radius="12"
+          tag="CDU/P01/Freq_Hz" active-tag="CDU/P01/Run" max="50" fluid-color="#22d3ee" />
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="684,408 684,314 544,314" width="10" radius="12"
+          tag="CDU/P02/Freq_Hz" active-tag="CDU/P02/Run" max="50" fluid-color="#22d3ee" />
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="824,408 824,314 684,314" width="10" radius="12"
+          tag="CDU/P03/Freq_Hz" active-tag="CDU/P03/Run" max="50" fluid-color="#22d3ee" />
+
+    <!-- Bypass Loop through V-BYP (Discharge -> Supply/Return balance) -->
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="642,314 642,226 676,226" width="8" radius="10"
+          tag="CDU/Valve_Bypass" max="100" fluid-color="#a78bfa" />
+    <pipe class="pid-pipe" style="position: absolute; left: 0px; top: 0px; width: 1224px; height: 556px;"
+          points="754,226 814,226 814,126" width="8" radius="10"
+          tag="CDU/Valve_Bypass" max="100" fluid-color="#a78bfa" />
+
+    <!-- ============ SCADA VECTOR SYMBOLS LAYER ============ -->
+
+    <!-- Primary Facility Control Valve V304 (clickable faceplate!) -->
+    <symbol id="sym-v304" src="symbols/hp_control_valve.sym"
+            prefix="CDU" label="V304 PRI" interactive="true"
+            style="position: absolute; left: 86px; top: 284px; width: 112px; height: 112px;">
+      <role name="position" tag="Valve_Primary" />
+      <role name="cmd-position" tag="Valve_Primary" write="true" />
+    </symbol>
+
+    <!-- Plate Heat Exchanger HX-01 -->
+    <symbol id="sym-hx01" src="symbols/hp_heat_exchanger.sym"
+            tag="CDU/Flow_LPM" label="HX-01"
+            style="position: absolute; left: 244px; top: 186px; width: 164px; height: 128px;" />
+
+    <!-- Coolant Buffer Tank LT-11 -->
+    <symbol id="sym-lt11" src="symbols/hp_buffer_tank.sym"
+            tag="CDU/TankLevel_mm" min="0" max="1000" format="%.0f mm" label="TANK LT-11"
+            style="position: absolute; left: 454px; top: 158px; width: 120px; height: 140px;" />
+
+    <!-- Bypass Control Valve V-BYP (clickable faceplate!) -->
+    <symbol id="sym-vbyp" src="symbols/hp_control_valve.sym"
+            prefix="CDU" label="V-BYP" interactive="true"
+            style="position: absolute; left: 664px; top: 170px; width: 112px; height: 112px;">
+      <role name="position" tag="Valve_Bypass" />
+      <role name="cmd-position" tag="Valve_Bypass" write="true" />
+    </symbol>
+
+    <!-- Redundant Secondary Pumps P01, P02, P03 (clickable faceplates!) -->
+    <symbol id="sym-p01" src="symbols/hp_centrifugal_pump.sym"
+            prefix="CDU/P01" label="P01 MAIN" interactive="true"
+            style="position: absolute; left: 486px; top: 392px; width: 112px; height: 112px;">
+      <role name="run" tag="Run" />
+      <role name="speed" tag="Freq_Hz" />
+      <role name="cmd-start" tag="Run" write="true" />
+      <role name="cmd-stop" tag="Run" write="true" />
+    </symbol>
+
+    <symbol id="sym-p02" src="symbols/hp_centrifugal_pump.sym"
+            prefix="CDU/P02" label="P02 MAIN" interactive="true"
+            style="position: absolute; left: 626px; top: 392px; width: 112px; height: 112px;">
+      <role name="run" tag="Run" />
+      <role name="speed" tag="Freq_Hz" />
+      <role name="cmd-start" tag="Run" write="true" />
+      <role name="cmd-stop" tag="Run" write="true" />
+    </symbol>
+
+    <symbol id="sym-p03" src="symbols/hp_centrifugal_pump.sym"
+            prefix="CDU/P03" label="P03 STBY" interactive="true"
+            style="position: absolute; left: 766px; top: 392px; width: 112px; height: 112px;">
+      <role name="run" tag="Run" />
+      <role name="speed" tag="Freq_Hz" />
+      <role name="cmd-start" tag="Run" write="true" />
+      <role name="cmd-stop" tag="Run" write="true" />
+    </symbol>
+
+    <!-- Liquid-Cooled IT Server Rack Manifold -->
+    <symbol id="sym-rack" src="symbols/hp_rack_manifold.sym"
+            tag="CDU/Flow_LPM" label="IT RACK MANIFOLD"
+            style="position: absolute; left: 966px; top: 196px; width: 186px; height: 174px;" />
+
+    <!-- ============ INLINE INSTRUMENT CALLOUTS ============ -->
+
+    <view class="pid-callout" style="position: absolute; left: 16px; top: 44px;">
+      <text class="pid-tag-id">CHW RETURN</text>
+      <text class="pid-tag-sub">To Facility</text>
+    </view>
+
+    <view class="pid-callout" style="position: absolute; left: 16px; top: 274px;">
+      <text class="pid-tag-id">CHW SUPPLY</text>
+      <text class="pid-tag-sub">From Chiller</text>
+    </view>
+
+    <view class="pid-callout" style="position: absolute; left: 618px; top: 20px;">
+      <text class="pid-tag-id">TT-06 RETURN</text>
+      <value tag="CDU/T_Return" format="%.1f" unit="&#176;C" warn-hi="45" alarm-hi="52" class="pid-val" />
+    </view>
+
+    <view class="pid-callout" style="position: absolute; left: 602px; top: 82px;">
+      <text class="pid-tag-id">FIT-01 FLOW</text>
+      <value tag="CDU/Flow_LPM" format="%.1f" unit="L/min" warn-lo="100" alarm-lo="50" class="pid-val" />
+    </view>
+
+    <view class="pid-callout" style="position: absolute; left: 820px; top: 288px;">
+      <text class="pid-tag-id">TT-01 SUPPLY</text>
+      <value tag="CDU/T_Supply" format="%.1f" unit="&#176;C" warn-hi="35" alarm-hi="42" class="pid-val" />
+    </view>
+
+    <view class="pid-callout" style="position: absolute; left: 318px; top: 344px;">
+      <text class="pid-tag-id">PT-05 OUTLET</text>
+      <value tag="CDU/P_Outlet1" format="%.2f" unit="Bar" class="pid-val" />
+    </view>
+
+    <view class="pid-callout" style="position: absolute; left: 996px; top: 394px;">
+      <text class="pid-tag-id">dPT-01 DIFF P</text>
+      <value tag="CDU/DeltaP_bar" format="%.2f" unit="Bar" warn-hi="3.0" alarm-hi="4.0" class="pid-val" />
+    </view>
+
+    <text class="pid-hint" style="position: absolute; left: 16px; top: 534px;">
+      Tip: Tap any Pump (P01-P03) or Control Valve (V304, V-BYP) to open its SCADA Control Faceplate.
+    </text>
+  </view>
+
+  <view class="pid-footer">
+    <view class="card" style="flex: 1; padding: 8px 12px;">
+      <alarms style="width: 100%; height: 78px;" />
+    </view>
+    <view class="card pid-setpoint-bar">
+      <view class="metric-row">
+        <text class="card-title">SUPPLY TEMP SP (HR:89)</text>
+        <value tag="CDU/SP/Temp_C" format="%.1f" unit="&#176;C" class="metric-sm" />
+      </view>
+      <view class="row" style="gap: 8px;">
+        <entry tag="CDU/SP/Temp_C" min="20" max="45" step="0.1" format="%.1f" unit="&#176;C" style="width: 120px; height: 32px;" />
+        <button class="preset-btn" on-click="write:CDU/SP/Temp_C=28.0">28&#176;C</button>
+        <button class="preset-btn" on-click="write:CDU/SP/Temp_C=32.0">32&#176;C</button>
+        <button class="preset-btn" on-click="write:CDU/SP/Temp_C=36.0">36&#176;C</button>
+      </view>
+    </view>
+  </view>
+</screen>

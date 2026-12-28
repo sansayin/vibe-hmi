@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<symbol-def name="hp_control_valve" viewBox="0 0 120 120" kind="control-valve">
+  <!-- Diaphragm dome actuator -->
+  <g id="actuator">
+    <path d="M 32 30 A 20 15 0 0 1 72 30 Z" fill="surface" stroke="state" stroke-width="2" />
+    <line x1="30" y1="30" x2="74" y2="30" stroke="border" stroke-width="2" />
+    <line x1="52" y1="30" x2="52" y2="60" stroke="state" stroke-width="2.4" />
+  </g>
+
+  <!-- ISA-101 bowtie body with left/right pipe flanges -->
+  <g id="valve-body">
+    <line x1="12" y1="60" x2="22" y2="60" stroke="border" stroke-width="3" />
+    <line x1="82" y1="60" x2="90" y2="60" stroke="border" stroke-width="3" />
+    <polygon points="22,44 52,60 22,76" fill="state-fill" stroke="state" stroke-width="2.2" />
+    <polygon points="82,44 52,60 82,76" fill="state-fill" stroke="state" stroke-width="2.2" />
+    <circle cx="52" cy="60" r="3.5" fill="surface" stroke="state" stroke-width="1.8" />
+  </g>
+
+  <!-- Live opening position indicator bar -->
+  <g id="position-gauge">
+    <rect x="96" y="34" width="12" height="48" rx="3" fill="recessed" stroke="border" stroke-width="1.3" />
+    <g id="pos-bar" bind-fill="position" clip-rect="97,35,10,46" min="0" max="100" orientation="vertical">
+      <rect x="97" y="35" width="10" height="46" rx="2" fill="accent" stroke="none" />
+    </g>
+    <line x1="94" y1="58" x2="96" y2="58" stroke="muted" stroke-width="1" />
+  </g>
+
+  <!-- Fault badge -->
+  <g id="fault-indicator" visible-when="fault">
+    <circle cx="96" cy="22" r="6" fill="alarm" stroke="surface" stroke-width="1.2" />
+    <text x="96" y="25.5" fill="text" font-size="9" font-weight="bold" text-anchor="middle">!</text>
+  </g>
+
+  <!-- Labels -->
+  <text x="58" y="98" font-size="11" font-weight="bold" text-anchor="middle" fill="text">{label}</text>
+  <text x="58" y="112" font-size="10" font-weight="bold" text-anchor="middle" fill="accent">{role:position:%.0f}%</text>
+</symbol-def>

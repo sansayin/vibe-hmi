@@ -1,0 +1,66 @@
+# Decoupled HTTPS + WSS reverse proxy for HHC Web HMI + hhc_backend
+#
+# 1. Generate static manifest:
+#      python3 scripts/generate_manifest.py \
+#        --hmi-dir examples/cdu_hmi --font-dir fonts \
+#        --entry overview.hmi --out dist/web/manifest.json
+# 2. Run pure HMI backend on loopback:
+#      ./bin/hhc_backend --bind 127.0.0.1 --http-port 9100 examples/cdu_hmi/tags.hmi
+# 3. Run Caddy:
+#      caddy run --config deploy/Caddyfile
+
+hmi.local {
+    # Replace 'tls internal' with your domain for automatic Let's Encrypt HTTPS.
+    tls internal
+
+    # Proxy real-time WebSocket + REST tag API to hhc_backend
+    handle /ws/tags {
+        reverse_proxy 127.0.0.1:9100
+    }
+    handle /api/v1/tags* {
+        reverse_proxy 127.0.0.1:9100
+    }
+    handle /healthz {
+        reverse_proxy 127.0.0.1:9100
+    }
+
+    # Static manifest.json (no backend involvement needed)
+    handle /api/v1/hmi/manifest {
+        rewrite * /manifest.json
+        root * /srv/hhc/dist/web
+        header Cache-Control "no-cache"
+        file_server
+    }
+
+    # Static WASM runtime & JS shell (serves pre-compressed .wasm.gz automatically)
+    handle_path /app/* {
+        root * /srv/hhc/dist/web
+        header Cache-Control "no-cache"
+        file_server {
+            precompressed gzip
+        }
+    }
+
+    # Static HMI screens/assets (block LMDB hhc-tags/)
+    @blocked_lmdb path /hmi/hhc-tags* /hmi/*/hhc-tags*
+    respond @blocked_lmdb 404
+    handle_path /hmi/* {
+        root * /srv/hhc/examples/cdu_hmi
+        header Cache-Control "no-cache"
+        file_server
+    }
+
+    # Immutable cached fonts
+    handle_path /fonts/* {
+        root * /srv/hhc/fonts
+        header Cache-Control "public, max-age=31536000, immutable"
+        file_server
+    }
+
+    # Entry index.html
+    handle {
+        root * /srv/hhc/dist/web
+        header Cache-Control "no-cache"
+        file_server
+    }
+}
